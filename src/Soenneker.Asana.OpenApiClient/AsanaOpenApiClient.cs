@@ -12,6 +12,7 @@ using Soenneker.Asana.OpenApiClient.Allocations;
 using Soenneker.Asana.OpenApiClient.Attachments;
 using Soenneker.Asana.OpenApiClient.Batch;
 using Soenneker.Asana.OpenApiClient.Budgets;
+using Soenneker.Asana.OpenApiClient.Command;
 using Soenneker.Asana.OpenApiClient.Custom_fields;
 using Soenneker.Asana.OpenApiClient.Custom_types;
 using Soenneker.Asana.OpenApiClient.Enum_options;
@@ -95,6 +96,11 @@ namespace Soenneker.Asana.OpenApiClient
         public global::Soenneker.Asana.OpenApiClient.Budgets.BudgetsRequestBuilder Budgets
         {
             get => new global::Soenneker.Asana.OpenApiClient.Budgets.BudgetsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The command property</summary>
+        public global::Soenneker.Asana.OpenApiClient.Command.CommandRequestBuilder Command
+        {
+            get => new global::Soenneker.Asana.OpenApiClient.Command.CommandRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The custom_fields property</summary>
         public global::Soenneker.Asana.OpenApiClient.Custom_fields.Custom_fieldsRequestBuilder Custom_fields

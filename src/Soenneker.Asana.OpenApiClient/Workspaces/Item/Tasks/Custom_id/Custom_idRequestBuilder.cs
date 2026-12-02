@@ -16,7 +16,7 @@ namespace Soenneker.Asana.OpenApiClient.Workspaces.Item.Tasks.Custom_id
     public partial class Custom_idRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.Asana.OpenApiClient.workspaces.item.tasks.custom_id.item collection</summary>
-        /// <param name="position">Generated custom ID for a task.</param>
+        /// <param name="position">The generated custom ID of the task, in the form `&lt;prefix&gt;-&lt;number&gt;`, for example `EX-1`. The prefix is the ID custom field&apos;s prefix, which contains only letters and numbers and is at most 20 characters long. A value that is not in this form returns `404 Not Found`.</param>
         /// <returns>A <see cref="global::Soenneker.Asana.OpenApiClient.Workspaces.Item.Tasks.Custom_id.Item.WithCustomItemRequestBuilder"/></returns>
         public global::Soenneker.Asana.OpenApiClient.Workspaces.Item.Tasks.Custom_id.Item.WithCustomItemRequestBuilder this[string position]
         {

@@ -19045,7 +19045,7 @@
           "Stories"
         ],
         "summary": "Update a story",
-        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Estories:write\u003C/code\u003E\n\nUpdates the story and returns the full record for the updated story. Only comment stories can have their text updated, and only comment stories and attachment stories can be pinned. Only one of \u0060text\u0060 and \u0060html_text\u0060 can be specified.",
+        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Estories:write\u003C/code\u003E\n\nUpdates the story and returns the full record for the updated story. Only comment stories can have their text updated, and only comment stories and attachment stories can be pinned. Only one of \u0060text\u0060 and \u0060html_text\u0060 can be specified. Use \u0060reactions\u0060 to add or remove the authenticated user\u0027s emoji reactions on the story.",
         "operationId": "UpdateStory",
         "parameters": [
           {
@@ -19217,7 +19217,7 @@
                 "type": "object",
                 "properties": {
                   "data": {
-                    "$ref": "#/components/schemas/StoryRequest"
+                    "$ref": "#/components/schemas/StoryUpdateRequest"
                   }
                 }
               }
@@ -35601,6 +35601,67 @@
           "properties.resource_type.example": "story"
         }
       },
+      "StoryUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "gid": {
+            "type": "string",
+            "description": "Globally unique identifier of the resource, as a string.",
+            "readOnly": true,
+            "example": "12345",
+            "x-insert-after": false
+          },
+          "resource_type": {
+            "type": "string",
+            "description": "The base type of this resource.",
+            "readOnly": true,
+            "example": "task",
+            "x-insert-after": "gid"
+          },
+          "created_at": {
+            "type": "string",
+            "description": "The time at which this resource was created.",
+            "format": "date-time",
+            "readOnly": true,
+            "example": "2012-02-22T02:06:58.147Z"
+          },
+          "resource_subtype": {
+            "type": "string",
+            "description": "The subtype of this resource. Different subtypes retain many of the same fields and behavior, but may render differently in Asana or represent resources with different semantic meaning.",
+            "readOnly": true,
+            "example": "comment_added"
+          },
+          "text": {
+            "type": "string",
+            "description": "The plain text of the comment to add. Cannot be used with html_text.",
+            "example": "This is a comment."
+          },
+          "html_text": {
+            "type": "string",
+            "description": "[Opt In](/docs/inputoutput-options). HTML formatted text for a comment. This will not include the name of the creator. See [rich text](/docs/rich-text).",
+            "example": "\u003Cbody\u003EThis is a comment.\u003C/body\u003E"
+          },
+          "is_pinned": {
+            "type": "boolean",
+            "description": "*Conditional*. Whether the story should be pinned on the resource.",
+            "example": false
+          },
+          "sticker_name": {
+            "$ref": "#/components/schemas/StoryUpdateRequestStickerName"
+          },
+          "reactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryUpdateRequestReactionsItem"
+            },
+            "description": "Emoji reactions to add or remove on the story, attributed to the authenticated user. Reactions from other users are not affected. Returns \u0060400\u0060 if an emoji is invalid, or adding an emoji would exceed the maximum number of unique emojis on the story."
+          }
+        },
+        "description": "A generic Asana Resource, containing a globally unique identifier.A generic Asana Resource, containing a globally unique identifier.\nA story represents an activity associated with an object in the Asana system.",
+        "x-docs-overrides": {
+          "properties.resource_type.example": "story"
+        }
+      },
       "StoryResponse": {
         "type": "object",
         "properties": {
@@ -47264,6 +47325,26 @@
         "x-docs-overrides": {
           "properties.resource_type.example": "project"
         }
+      },
+      "StoryUpdateRequestReactionsItem": {
+        "required": [
+          "emoji",
+          "reacted"
+        ],
+        "type": "object",
+        "properties": {
+          "emoji": {
+            "type": "string",
+            "description": "The emoji to react with, including any skin tone modifier. Must be a valid emoji from the currently supported emoji version.",
+            "example": "\uD83C\uDF89"
+          },
+          "reacted": {
+            "type": "boolean",
+            "description": "\u0060true\u0060 adds the reaction; \u0060false\u0060 removes it. Only the authenticated user\u0027s own reaction is removed.",
+            "example": true
+          }
+        },
+        "description": "An emoji reaction to add or remove for the authenticated user."
       },
       "StoryResponseCreatedBy": {
         "type": "object",
@@ -65504,6 +65585,79 @@
         "example": "dancing_unicorn",
         "x-ms-enum": {
           "name": "TaskStoryCreateRequestStickerName",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "green_checkmark",
+              "name": "GreenCheckmark"
+            },
+            {
+              "value": "people_dancing",
+              "name": "PeopleDancing"
+            },
+            {
+              "value": "dancing_unicorn",
+              "name": "DancingUnicorn"
+            },
+            {
+              "value": "heart",
+              "name": "Heart"
+            },
+            {
+              "value": "party_popper",
+              "name": "PartyPopper"
+            },
+            {
+              "value": "people_waving_flags",
+              "name": "PeopleWavingFlags"
+            },
+            {
+              "value": "splashing_narwhal",
+              "name": "SplashingNarwhal"
+            },
+            {
+              "value": "trophy",
+              "name": "Trophy"
+            },
+            {
+              "value": "yeti_riding_unicorn",
+              "name": "YetiRidingUnicorn"
+            },
+            {
+              "value": "celebrating_people",
+              "name": "CelebratingPeople"
+            },
+            {
+              "value": "determined_climbers",
+              "name": "DeterminedClimbers"
+            },
+            {
+              "value": "phoenix_spreading_love",
+              "name": "PhoenixSpreadingLove"
+            }
+          ]
+        }
+      },
+      "StoryUpdateRequestStickerName": {
+        "enum": [
+          "green_checkmark",
+          "people_dancing",
+          "dancing_unicorn",
+          "heart",
+          "party_popper",
+          "people_waving_flags",
+          "splashing_narwhal",
+          "trophy",
+          "yeti_riding_unicorn",
+          "celebrating_people",
+          "determined_climbers",
+          "phoenix_spreading_love"
+        ],
+        "type": "string",
+        "description": "The name of the sticker in this story. \u0060null\u0060 if there is no sticker.",
+        "example": "dancing_unicorn",
+        "x-ms-enum": {
+          "name": "StoryUpdateRequestStickerName",
           "modelAsString": false,
           "values": [
             {
@@ -145989,6 +146143,26 @@
         }
       },
       "description": "A request to reject access for a user."
+    },
+    "ReactionRequest": {
+      "required": [
+        "emoji",
+        "reacted"
+      ],
+      "type": "object",
+      "properties": {
+        "emoji": {
+          "type": "string",
+          "description": "The emoji to react with, including any skin tone modifier. Must be a valid emoji from the currently supported emoji version.",
+          "example": "\uD83C\uDF89"
+        },
+        "reacted": {
+          "type": "boolean",
+          "description": "\u0060true\u0060 adds the reaction; \u0060false\u0060 removes it. Only the authenticated user\u0027s own reaction is removed.",
+          "example": true
+        }
+      },
+      "description": "An emoji reaction to add or remove for the authenticated user."
     },
     "ReactionSummaryItemCompact": {
       "type": "object",

@@ -41,6 +41,22 @@ namespace Soenneker.Asana.OpenApiClient.Models
         public DateTimeOffset? CompletedAt { get; private set; }
         /// <summary>The time at which the release was created.</summary>
         public DateTimeOffset? CreatedAt { get; private set; }
+        /// <summary>[Opt In](/docs/inputoutput-options). The releases this release waits on. Only releases the user has access to are included.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseResponseDependenciesItem>? Dependencies { get; private set; }
+#nullable restore
+#else
+        public List<global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseResponseDependenciesItem> Dependencies { get; private set; }
+#endif
+        /// <summary>[Opt In](/docs/inputoutput-options). The releases waiting on this release. Only releases the user has access to are included.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseResponseDependentsItem>? Dependents { get; private set; }
+#nullable restore
+#else
+        public List<global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseResponseDependentsItem> Dependents { get; private set; }
+#endif
         /// <summary>The release&apos;s description as plain text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -159,10 +175,12 @@ namespace Soenneker.Asana.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(17)
+            return new Dictionary<string, Action<IParseNode>>(19)
             {
                 { "completed_at", n => { CompletedAt = n.GetDateTimeOffsetValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
+                { "dependencies", n => { Dependencies = n.GetCollectionOfObjectValues<global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseResponseDependenciesItem>(global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseResponseDependenciesItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "dependents", n => { Dependents = n.GetCollectionOfObjectValues<global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseResponseDependentsItem>(global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseResponseDependentsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "due_on", n => { DueOn = n.GetDateValue(); } },
                 { "forecast", n => { Forecast = n.GetDateValue(); } },

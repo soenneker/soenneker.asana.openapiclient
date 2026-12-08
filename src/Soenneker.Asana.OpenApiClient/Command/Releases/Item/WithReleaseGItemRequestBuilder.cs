@@ -3,6 +3,8 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Asana.OpenApiClient.Command.Releases.Item.Dependencies;
+using Soenneker.Asana.OpenApiClient.Command.Releases.Item.Dependents;
 using Soenneker.Asana.OpenApiClient.Command.Releases.Item.Teamspaces;
 using Soenneker.Asana.OpenApiClient.Command.Releases.Item.Tickets;
 using Soenneker.Asana.OpenApiClient.Models;
@@ -19,6 +21,16 @@ namespace Soenneker.Asana.OpenApiClient.Command.Releases.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithReleaseGItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The dependencies property</summary>
+        public global::Soenneker.Asana.OpenApiClient.Command.Releases.Item.Dependencies.DependenciesRequestBuilder Dependencies
+        {
+            get => new global::Soenneker.Asana.OpenApiClient.Command.Releases.Item.Dependencies.DependenciesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The dependents property</summary>
+        public global::Soenneker.Asana.OpenApiClient.Command.Releases.Item.Dependents.DependentsRequestBuilder Dependents
+        {
+            get => new global::Soenneker.Asana.OpenApiClient.Command.Releases.Item.Dependents.DependentsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The teamspaces property</summary>
         public global::Soenneker.Asana.OpenApiClient.Command.Releases.Item.Teamspaces.TeamspacesRequestBuilder Teamspaces
         {

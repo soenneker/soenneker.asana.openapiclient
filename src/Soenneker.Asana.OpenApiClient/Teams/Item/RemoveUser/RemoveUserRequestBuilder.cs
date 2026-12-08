@@ -34,7 +34,7 @@ namespace Soenneker.Asana.OpenApiClient.Teams.Item.RemoveUser
         {
         }
         /// <summary>
-        /// The user making this call must be a member of the team in order to remove themselves or others.
+        /// The user making this call must be a member of the team in order to remove themselves or others.A user who is the billing owner of the workspace or organization cannot be removed from a team through this endpoint.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Asana.OpenApiClient.Models.EmptyResponseData"/></returns>
         /// <param name="body">The request body</param>
@@ -69,7 +69,7 @@ namespace Soenneker.Asana.OpenApiClient.Teams.Item.RemoveUser
             return await RequestAdapter.SendAsync<global::Soenneker.Asana.OpenApiClient.Models.EmptyResponseData>(requestInfo, global::Soenneker.Asana.OpenApiClient.Models.EmptyResponseData.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The user making this call must be a member of the team in order to remove themselves or others.
+        /// The user making this call must be a member of the team in order to remove themselves or others.A user who is the billing owner of the workspace or organization cannot be removed from a team through this endpoint.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

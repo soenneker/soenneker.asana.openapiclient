@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Asana.OpenApiClient.Models
 {
     /// <summary>
-    /// A generic Asana Resource, containing a globally unique identifier.A generic Asana Resource, containing a globally unique identifier.A *coding agent* is a third-party agent, such as Cursor, that can work on Command tickets and to-dos.
+    /// A generic Asana Resource, containing a globally unique identifier.A generic Asana Resource, containing a globally unique identifier.A *coding agent* is a third-party agent, such as Grok Build, that can work on Command tickets and to-dos.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CommandTicketResponseDelegatedCodingAgentsItem : IAdditionalDataHolder, IParsable
@@ -32,7 +32,7 @@ namespace Soenneker.Asana.OpenApiClient.Models
 #else
         public string Gid { get; private set; }
 #endif
-        /// <summary>The display name of the coding agent.</summary>
+        /// <summary>The display name of the coding agent. The name can change, for example when the agent&apos;s product is renamed, so use it to show the agent or to let a user pick one. To refer to the agent later, save its `gid`, which doesn&apos;t change when the name does.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }

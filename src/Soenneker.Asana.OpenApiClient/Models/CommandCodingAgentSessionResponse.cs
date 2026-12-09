@@ -24,7 +24,7 @@ namespace Soenneker.Asana.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>A generic Asana Resource, containing a globally unique identifier.A generic Asana Resource, containing a globally unique identifier.A *coding agent* is a third-party agent, such as Cursor, that can work on Command tickets and to-dos.A generic Asana Resource, containing a globally unique identifier.A generic Asana Resource, containing a globally unique identifier.A *coding agent* is a third-party agent, such as Cursor, that can work on Command tickets and to-dos.The coding agent running the session.</summary>
+        /// <summary>A generic Asana Resource, containing a globally unique identifier.A generic Asana Resource, containing a globally unique identifier.A *coding agent* is a third-party agent, such as Grok Build, that can work on Command tickets and to-dos.A generic Asana Resource, containing a globally unique identifier.A generic Asana Resource, containing a globally unique identifier.A *coding agent* is a third-party agent, such as Grok Build, that can work on Command tickets and to-dos.The coding agent running the session.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Asana.OpenApiClient.Models.CommandCodingAgentSessionResponseCodingAgent? CodingAgent { get; private set; }

@@ -34,7 +34,7 @@ namespace Soenneker.Asana.OpenApiClient.Command.Coding_agents
         {
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;command_coding_agents:read&lt;/code&gt;Returns compact records for the coding agents turned on in a workspace.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;command_coding_agents:read&lt;/code&gt;Returns compact records for the coding agents turned on in a workspace. To start sessions with one of them, let the user pick it by name, save its `gid`, and pass that as `coding_agent` when creating a session. While Cursor is being renamed to Grok Build, the same agent can be returned with either name; its `gid` doesn&apos;t change.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Asana.OpenApiClient.Models.CommandCodingAgentResponseArray"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Soenneker.Asana.OpenApiClient.Command.Coding_agents
             return await RequestAdapter.SendAsync<global::Soenneker.Asana.OpenApiClient.Models.CommandCodingAgentResponseArray>(requestInfo, global::Soenneker.Asana.OpenApiClient.Models.CommandCodingAgentResponseArray.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;command_coding_agents:read&lt;/code&gt;Returns compact records for the coding agents turned on in a workspace.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;command_coding_agents:read&lt;/code&gt;Returns compact records for the coding agents turned on in a workspace. To start sessions with one of them, let the user pick it by name, save its `gid`, and pass that as `coding_agent` when creating a session. While Cursor is being renamed to Grok Build, the same agent can be returned with either name; its `gid` doesn&apos;t change.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -95,7 +95,7 @@ namespace Soenneker.Asana.OpenApiClient.Command.Coding_agents
             return new global::Soenneker.Asana.OpenApiClient.Command.Coding_agents.Coding_agentsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;command_coding_agents:read&lt;/code&gt;Returns compact records for the coding agents turned on in a workspace.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;command_coding_agents:read&lt;/code&gt;Returns compact records for the coding agents turned on in a workspace. To start sessions with one of them, let the user pick it by name, save its `gid`, and pass that as `coding_agent` when creating a session. While Cursor is being renamed to Grok Build, the same agent can be returned with either name; its `gid` doesn&apos;t change.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Coding_agentsRequestBuilderGetQueryParameters 

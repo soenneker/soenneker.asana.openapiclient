@@ -19,7 +19,7 @@ namespace Soenneker.Asana.OpenApiClient.Command.Tickets
     public partial class TicketsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.Asana.OpenApiClient.command.tickets.item collection</summary>
-        /// <param name="position">Globally unique identifier for the Command ticket.</param>
+        /// <param name="position">Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.</param>
         /// <returns>A <see cref="global::Soenneker.Asana.OpenApiClient.Command.Tickets.Item.WithTicketGItemRequestBuilder"/></returns>
         public global::Soenneker.Asana.OpenApiClient.Command.Tickets.Item.WithTicketGItemRequestBuilder this[string position]
         {

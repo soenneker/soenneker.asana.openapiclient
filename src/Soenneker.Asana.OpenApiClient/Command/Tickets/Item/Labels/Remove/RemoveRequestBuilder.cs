@@ -22,7 +22,7 @@ namespace Soenneker.Asana.OpenApiClient.Command.Tickets.Item.Labels.Remove
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RemoveRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/command/tickets/{ticketGid}/labels/remove{?opt_fields}", pathParameters)
+        public RemoveRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/command/tickets/{ticketGid}/labels/remove{?opt_fields,workspace*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Asana.OpenApiClient.Command.Tickets.Item.Labels.Remove
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public RemoveRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/command/tickets/{ticketGid}/labels/remove{?opt_fields}", rawUrl)
+        public RemoveRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/command/tickets/{ticketGid}/labels/remove{?opt_fields,workspace*}", rawUrl)
         {
         }
         /// <summary>
@@ -114,6 +114,16 @@ namespace Soenneker.Asana.OpenApiClient.Command.Tickets.Item.Labels.Remove
 #else
             [QueryParameter("opt_fields")]
             public global::Soenneker.Asana.OpenApiClient.Models.RemoveCommandTicketLabelsOptFieldsParameterItem[] OptFields { get; set; }
+#endif
+            /// <summary>Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("workspace")]
+            public string? Workspace { get; set; }
+#nullable restore
+#else
+            [QueryParameter("workspace")]
+            public string Workspace { get; set; }
 #endif
         }
     }

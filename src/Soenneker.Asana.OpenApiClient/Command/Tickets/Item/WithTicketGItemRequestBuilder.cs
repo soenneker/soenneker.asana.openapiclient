@@ -34,7 +34,7 @@ namespace Soenneker.Asana.OpenApiClient.Command.Tickets.Item
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithTicketGItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/command/tickets/{ticketGid}{?opt_fields}", pathParameters)
+        public WithTicketGItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/command/tickets/{ticketGid}{?opt_fields,workspace*}", pathParameters)
         {
         }
         /// <summary>
@@ -42,7 +42,7 @@ namespace Soenneker.Asana.OpenApiClient.Command.Tickets.Item
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WithTicketGItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/command/tickets/{ticketGid}{?opt_fields}", rawUrl)
+        public WithTicketGItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/command/tickets/{ticketGid}{?opt_fields,workspace*}", rawUrl)
         {
         }
         /// <summary>
@@ -58,11 +58,11 @@ namespace Soenneker.Asana.OpenApiClient.Command.Tickets.Item
         /// <exception cref="global::Soenneker.Asana.OpenApiClient.Models.ErrorResponse">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Asana.OpenApiClient.Models.EmptyResponseData?> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Asana.OpenApiClient.Models.EmptyResponseData?> DeleteAsync(Action<RequestConfiguration<global::Soenneker.Asana.OpenApiClient.Command.Tickets.Item.WithTicketGItemRequestBuilder.WithTicketGItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Asana.OpenApiClient.Models.EmptyResponseData> DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Asana.OpenApiClient.Models.EmptyResponseData> DeleteAsync(Action<RequestConfiguration<global::Soenneker.Asana.OpenApiClient.Command.Tickets.Item.WithTicketGItemRequestBuilder.WithTicketGItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToDeleteRequestInformation(requestConfiguration);
@@ -153,11 +153,11 @@ namespace Soenneker.Asana.OpenApiClient.Command.Tickets.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Soenneker.Asana.OpenApiClient.Command.Tickets.Item.WithTicketGItemRequestBuilder.WithTicketGItemRequestBuilderDeleteQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<global::Soenneker.Asana.OpenApiClient.Command.Tickets.Item.WithTicketGItemRequestBuilder.WithTicketGItemRequestBuilderDeleteQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
@@ -216,6 +216,23 @@ namespace Soenneker.Asana.OpenApiClient.Command.Tickets.Item
             return new global::Soenneker.Asana.OpenApiClient.Command.Tickets.Item.WithTicketGItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;command_tickets:delete&lt;/code&gt;Moves the ticket to the trash, where it can be restored, as deleting a task does. The gid of a task that isn&apos;t a ticket returns 404. Returns an empty data record.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class WithTicketGItemRequestBuilderDeleteQueryParameters 
+        {
+            /// <summary>Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("workspace")]
+            public string? Workspace { get; set; }
+#nullable restore
+#else
+            [QueryParameter("workspace")]
+            public string Workspace { get; set; }
+#endif
+        }
+        /// <summary>
         /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;command_tickets:read&lt;/code&gt;Returns the full record for a single Command ticket. The gid of a task that isn&apos;t a ticket returns 404.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
@@ -230,6 +247,16 @@ namespace Soenneker.Asana.OpenApiClient.Command.Tickets.Item
 #else
             [QueryParameter("opt_fields")]
             public global::Soenneker.Asana.OpenApiClient.Models.GetCommandTicketOptFieldsParameterItem[] OptFields { get; set; }
+#endif
+            /// <summary>Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("workspace")]
+            public string? Workspace { get; set; }
+#nullable restore
+#else
+            [QueryParameter("workspace")]
+            public string Workspace { get; set; }
 #endif
         }
         /// <summary>
@@ -247,6 +274,16 @@ namespace Soenneker.Asana.OpenApiClient.Command.Tickets.Item
 #else
             [QueryParameter("opt_fields")]
             public global::Soenneker.Asana.OpenApiClient.Models.UpdateCommandTicketOptFieldsParameterItem[] OptFields { get; set; }
+#endif
+            /// <summary>Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("workspace")]
+            public string? Workspace { get; set; }
+#nullable restore
+#else
+            [QueryParameter("workspace")]
+            public string Workspace { get; set; }
 #endif
         }
     }

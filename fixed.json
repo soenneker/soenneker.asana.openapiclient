@@ -4335,13 +4335,16 @@
         {
           "name": "ticketGid",
           "in": "path",
-          "description": "Globally unique identifier for the Command ticket.",
+          "description": "Globally unique identifier for the Command ticket, or its short ID, such as \u0060ENG-42\u0060. A short ID needs the \u0060workspace\u0060 parameter.",
           "required": true,
           "schema": {
             "type": "string"
           },
           "example": "321654",
           "x-env-variable": "ticket"
+        },
+        {
+          "$ref": "#/components/parameters/ticket_workspace_query_param"
         }
       ]
     },
@@ -4464,13 +4467,16 @@
         {
           "name": "ticketGid",
           "in": "path",
-          "description": "Globally unique identifier for the Command ticket.",
+          "description": "Globally unique identifier for the Command ticket, or its short ID, such as \u0060ENG-42\u0060. A short ID needs the \u0060workspace\u0060 parameter.",
           "required": true,
           "schema": {
             "type": "string"
           },
           "example": "321654",
           "x-env-variable": "ticket"
+        },
+        {
+          "$ref": "#/components/parameters/ticket_workspace_query_param"
         }
       ]
     },
@@ -4593,13 +4599,16 @@
         {
           "name": "ticketGid",
           "in": "path",
-          "description": "Globally unique identifier for the Command ticket.",
+          "description": "Globally unique identifier for the Command ticket, or its short ID, such as \u0060ENG-42\u0060. A short ID needs the \u0060workspace\u0060 parameter.",
           "required": true,
           "schema": {
             "type": "string"
           },
           "example": "321654",
           "x-env-variable": "ticket"
+        },
+        {
+          "$ref": "#/components/parameters/ticket_workspace_query_param"
         }
       ]
     },
@@ -4880,13 +4889,16 @@
         {
           "name": "ticketGid",
           "in": "path",
-          "description": "Globally unique identifier for the Command ticket.",
+          "description": "Globally unique identifier for the Command ticket, or its short ID, such as \u0060ENG-42\u0060. A short ID needs the \u0060workspace\u0060 parameter.",
           "required": true,
           "schema": {
             "type": "string"
           },
           "example": "321654",
           "x-env-variable": "ticket"
+        },
+        {
+          "$ref": "#/components/parameters/ticket_workspace_query_param"
         }
       ]
     },
@@ -40446,7 +40458,7 @@
           },
           "teamspace": {
             "type": "string",
-            "description": "The gid of the teamspace to put the ticket in, or \u0060null\u0060 to take the ticket out of its teamspace. Moving a ticket to another teamspace sets its work stage to the new teamspace\u0027s unplanned stage when available and the ticket is unplanned, or to its not started stage otherwise. An explicit \u0060work_stage\u0060 in the same request takes precedence. \u0060null\u0060 needs the ticket to be in at least one release.",
+            "description": "The gid of the teamspace to put the ticket in, or \u0060null\u0060 to take the ticket out of its teamspace. Moving a ticket to another teamspace sets its work stage to the new teamspace\u0027s unplanned stage for unplanned tickets, or to its not started stage otherwise. An explicit \u0060work_stage\u0060 in the same request takes precedence. \u0060null\u0060 needs the ticket to be in at least one release.",
             "nullable": true,
             "example": "12345"
           }
@@ -141360,13 +141372,23 @@
       "ticket_path_gid": {
         "name": "ticket_gid",
         "in": "path",
-        "description": "Globally unique identifier for the Command ticket.",
+        "description": "Globally unique identifier for the Command ticket, or its short ID, such as \u0060ENG-42\u0060. A short ID needs the \u0060workspace\u0060 parameter.",
         "required": true,
         "schema": {
           "type": "string"
         },
         "example": "321654",
         "x-env-variable": "ticket"
+      },
+      "ticket_workspace_query_param": {
+        "name": "workspace",
+        "in": "query",
+        "description": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when \u0060ticket_gid\u0060 is a short ID.",
+        "schema": {
+          "type": "string"
+        },
+        "example": "12345",
+        "x-env-variable": "workspace"
       },
       "time_period_path_gid": {
         "name": "time_period_gid",

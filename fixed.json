@@ -2004,6 +2004,333 @@
         }
       ]
     },
+    "/command/memberships": {
+      "get": {
+        "tags": [
+          "Command Memberships"
+        ],
+        "summary": "Get memberships on a Command object",
+        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Ecommand_tickets:read\u003C/code\u003E\n\n\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Ecommand_releases:read\u003C/code\u003E\n\n\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Ecommand_teamspaces:read\u003C/code\u003E\n\nReturns compact records for direct memberships on a Command teamspace, release or ticket. People who only have access through a teamspace or release are not listed. Requires the read scope for \u0060parent\u0060\u0027s type.",
+        "operationId": "GetCommandMemberships",
+        "parameters": [
+          {
+            "name": "parent",
+            "in": "query",
+            "description": "The gid of the Command teamspace, release or ticket to list direct memberships for.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "12345"
+          },
+          {
+            "name": "member",
+            "in": "query",
+            "description": "The gid of a user or team. When provided, only that member\u0027s direct membership on \u0060parent\u0060 is returned.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "67890"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/offset"
+          },
+          {
+            "name": "opt_fields",
+            "in": "query",
+            "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/GetCommandMembershipsOptFieldsParameterItem"
+              }
+            },
+            "example": [
+              "access_level",
+              "member",
+              "member.name",
+              "offset",
+              "parent",
+              "path",
+              "resource_subtype",
+              "uri"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/CommandMembershipCompactArray"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "security": [
+          {},
+          {},
+          {}
+        ]
+      },
+      "post": {
+        "tags": [
+          "Command Memberships"
+        ],
+        "summary": "Add a member to a Command object",
+        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Ecommand_tickets:write\u003C/code\u003E\n\n\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Ecommand_releases:write\u003C/code\u003E\n\n\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Ecommand_teamspaces:write\u003C/code\u003E\n\nAdds a user or team as a direct member of a Command teamspace, release or ticket. Tickets accept users only; each is stored as a viewer, also becomes a follower, and is returned with \u0060access_level: null\u0060. To add several members, send one request per member, for example through \u0060POST /batch\u0060. Requires sharing permission on \u0060parent\u0060 and the write scope for \u0060parent\u0060\u0027s type.",
+        "operationId": "CreateCommandMembership",
+        "parameters": [
+          {
+            "name": "opt_fields",
+            "in": "query",
+            "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/CreateCommandMembershipOptFieldsParameterItem"
+              }
+            },
+            "example": [
+              "access_level",
+              "member",
+              "member.name",
+              "parent",
+              "resource_subtype"
+            ]
+          }
+        ],
+        "requestBody": {
+          "description": "The parent and the member to add.",
+          "content": {
+            "application/json; charset=UTF-8": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCommandMembershipRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "$ref": "#/components/responses/CommandMembershipCompactData"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          },
+          "200": {
+            "description": "Response",
+            "content": {
+              "application/json; charset=UTF-8": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandMembershipCompactData"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "security": [
+          {},
+          {},
+          {}
+        ]
+      }
+    },
+    "/command/memberships/{membershipGid}": {
+      "get": {
+        "tags": [
+          "Command Memberships"
+        ],
+        "summary": "Get a Command membership",
+        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Ecommand_tickets:read\u003C/code\u003E\n\n\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Ecommand_releases:read\u003C/code\u003E\n\n\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Ecommand_teamspaces:read\u003C/code\u003E\n\nReturns the record for a single direct membership on a Command teamspace, release or ticket. The gid of anything that isn\u0027t such a membership returns 404. Requires the read scope for the membership parent\u0027s type.",
+        "operationId": "GetCommandMembership",
+        "parameters": [
+          {
+            "name": "opt_fields",
+            "in": "query",
+            "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/GetCommandMembershipOptFieldsParameterItem"
+              }
+            },
+            "example": [
+              "access_level",
+              "member",
+              "member.name",
+              "parent",
+              "resource_subtype"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/CommandMembershipCompactData"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "security": [
+          {},
+          {},
+          {}
+        ]
+      },
+      "put": {
+        "tags": [
+          "Command Memberships"
+        ],
+        "summary": "Update a Command membership",
+        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Ecommand_tickets:write\u003C/code\u003E\n\n\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Ecommand_releases:write\u003C/code\u003E\n\n\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Ecommand_teamspaces:write\u003C/code\u003E\n\nChanges the access level of a direct membership on a Command teamspace, release or ticket. The gid of anything that isn\u0027t such a membership returns 404. Teamspace and release memberships accept \u0060admin\u0060, \u0060editor\u0060, \u0060commenter\u0060 or \u0060viewer\u0060. Ticket memberships return \u0060invalid_access_level\u0060. A change that would leave the parent without an admin returns 403 \u0060last_admin_required\u0060. Requires sharing permission on the parent, permission to edit the membership\u0027s access level, and the write scope for the parent\u0027s type.",
+        "operationId": "UpdateCommandMembership",
+        "parameters": [
+          {
+            "name": "opt_fields",
+            "in": "query",
+            "description": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](/docs/inputoutput-options#selecting-nested-fields).",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/UpdateCommandMembershipOptFieldsParameterItem"
+              }
+            },
+            "example": [
+              "access_level",
+              "member",
+              "member.name",
+              "parent",
+              "resource_subtype"
+            ]
+          }
+        ],
+        "requestBody": {
+          "description": "The new access level.",
+          "content": {
+            "application/json; charset=UTF-8": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCommandMembershipRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/CommandMembershipCompactData"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "security": [
+          {},
+          {},
+          {}
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Command Memberships"
+        ],
+        "summary": "Delete a Command membership",
+        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Ecommand_tickets:write\u003C/code\u003E\n\n\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Ecommand_releases:write\u003C/code\u003E\n\n\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Ecommand_teamspaces:write\u003C/code\u003E\n\nRemoves a member from a Command teamspace, release or ticket. Removing a ticket member also removes them as a follower. The gid of anything that isn\u0027t such a membership returns 404. Removing the last admin returns 403 \u0060last_admin_required\u0060. Requires sharing permission on the parent and the write scope for the parent\u0027s type. Returns an empty data record.",
+        "operationId": "DeleteCommandMembership",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/EmptyResponseData"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        },
+        "security": [
+          {},
+          {},
+          {}
+        ]
+      },
+      "parameters": [
+        {
+          "name": "membershipGid",
+          "in": "path",
+          "description": "Globally unique identifier for the membership.",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "example": "12345",
+          "x-env-variable": "membership"
+        }
+      ]
+    },
     "/command/releases": {
       "get": {
         "tags": [
@@ -2459,6 +2786,7 @@
               "dependencies",
               "dependents",
               "description",
+              "due_on",
               "html_description",
               "is_completed",
               "labels",
@@ -3812,6 +4140,7 @@
               "dependencies",
               "dependents",
               "description",
+              "due_on",
               "html_description",
               "is_completed",
               "labels",
@@ -4007,6 +4336,7 @@
               "dependencies",
               "dependents",
               "description",
+              "due_on",
               "html_description",
               "is_completed",
               "labels",
@@ -4134,6 +4464,7 @@
               "dependencies",
               "dependents",
               "description",
+              "due_on",
               "html_description",
               "is_completed",
               "labels",
@@ -4232,6 +4563,7 @@
               "dependencies",
               "dependents",
               "description",
+              "due_on",
               "html_description",
               "is_completed",
               "labels",
@@ -4395,6 +4727,7 @@
               "dependencies",
               "dependents",
               "description",
+              "due_on",
               "html_description",
               "is_completed",
               "labels",
@@ -4527,6 +4860,7 @@
               "dependencies",
               "dependents",
               "description",
+              "due_on",
               "html_description",
               "is_completed",
               "labels",
@@ -39650,6 +39984,41 @@
           }
         }
       },
+      "CommandMembershipCompact": {
+        "type": "object",
+        "properties": {
+          "gid": {
+            "type": "string",
+            "description": "Globally unique identifier of the resource, as a string.",
+            "readOnly": true,
+            "example": "12345",
+            "x-insert-after": false
+          },
+          "resource_type": {
+            "type": "string",
+            "description": "The base type of this resource.",
+            "readOnly": true,
+            "example": "task",
+            "x-insert-after": "gid"
+          },
+          "resource_subtype": {
+            "$ref": "#/components/schemas/CommandMembershipCompactResourceSubtype"
+          },
+          "parent": {
+            "$ref": "#/components/schemas/CommandMembershipCompactParent"
+          },
+          "member": {
+            "$ref": "#/components/schemas/CommandMembershipCompactMember"
+          },
+          "access_level": {
+            "$ref": "#/components/schemas/CommandMembershipCompactAccessLevel"
+          }
+        },
+        "description": "A generic Asana Resource, containing a globally unique identifier.A generic Asana Resource, containing a globally unique identifier.\nA user or team\u0027s direct membership on a Command teamspace, release or ticket.",
+        "x-docs-overrides": {
+          "properties.resource_type.example": "membership"
+        }
+      },
       "CommandReleaseResponse": {
         "type": "object",
         "properties": {
@@ -40218,6 +40587,14 @@
             "readOnly": true,
             "example": "2012-02-22T02:06:58.147Z"
           },
+          "due_on": {
+            "type": "string",
+            "description": "The day the ticket is due, or \u0060null\u0060 when it has no due date.",
+            "format": "date",
+            "nullable": true,
+            "readOnly": true,
+            "example": "2026-11-13"
+          },
           "assignee": {
             "$ref": "#/components/schemas/CommandTicketResponseAssignee"
           },
@@ -40380,6 +40757,13 @@
             "description": "The gid of one of the teamspace\u0027s work stages. If omitted, defaults to the teamspace\u0027s unplanned stage when available and the ticket is unplanned, or to its not started stage otherwise.",
             "example": "12345"
           },
+          "due_on": {
+            "type": "string",
+            "description": "The day the ticket is due, in \u0060YYYY-MM-DD\u0060 format.",
+            "format": "date",
+            "nullable": true,
+            "example": "2026-11-13"
+          },
           "assignee": {
             "type": "string",
             "description": "The user to assign the ticket to. This can either be the string \u0022me\u0022, an email, or the gid of a user.",
@@ -40449,6 +40833,13 @@
             "type": "string",
             "description": "The gid of one of the ticket\u0027s teamspace work stages.",
             "example": "12345"
+          },
+          "due_on": {
+            "type": "string",
+            "description": "The day the ticket is due, in \u0060YYYY-MM-DD\u0060 format. \u0060null\u0060 clears it. Setting it clears any due time, and clears the start date when it isn\u0027t before the new due date.",
+            "format": "date",
+            "nullable": true,
+            "example": "2026-11-13"
           },
           "assignee": {
             "type": "string",
@@ -40840,6 +41231,34 @@
         "properties": {
           "data": {
             "$ref": "#/components/schemas/CommandLabelCompact"
+          }
+        }
+      },
+      "CommandMembershipCompactArray": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommandMembershipCompact"
+            }
+          },
+          "next_page": {
+            "$ref": "#/components/schemas/NextPage"
+          }
+        }
+      },
+      "CommandMembershipCompactData": {
+        "required": [
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CommandMembershipCompact"
           }
         }
       },
@@ -43067,6 +43486,21 @@
         "description": "The ticket or to-do the session works on.",
         "readOnly": true
       },
+      "CommandMembershipCompactParent": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/CommandMembershipCompactParentOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CommandMembershipCompactParentOneOf2"
+          },
+          {
+            "$ref": "#/components/schemas/CommandMembershipCompactParentOneOf3"
+          }
+        ],
+        "description": "The Command teamspace, release or ticket the user or team is a member of.",
+        "readOnly": true
+      },
       "CommandTicketResponseDependenciesItem": {
         "oneOf": [
           {
@@ -43338,6 +43772,103 @@
         "description": "A generic Asana Resource, containing a globally unique identifier.A generic Asana Resource, containing a globally unique identifier.\nA *to-do* is a checklist item on a Command ticket.",
         "x-docs-overrides": {
           "properties.resource_type.example": "command_todo"
+        }
+      },
+      "CommandMembershipCompactParentOneOf1": {
+        "type": "object",
+        "properties": {
+          "gid": {
+            "type": "string",
+            "description": "Globally unique identifier of the resource, as a string.",
+            "readOnly": true,
+            "example": "12345",
+            "x-insert-after": false
+          },
+          "resource_type": {
+            "type": "string",
+            "description": "The base type of this resource.",
+            "readOnly": true,
+            "example": "task",
+            "x-insert-after": "gid"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the teamspace.",
+            "example": "Platform"
+          },
+          "is_archived": {
+            "type": "boolean",
+            "description": "*Read-only*. True if the teamspace is archived, false if not.",
+            "readOnly": true,
+            "example": false
+          }
+        },
+        "description": "A generic Asana Resource, containing a globally unique identifier.A generic Asana Resource, containing a globally unique identifier.\nA *teamspace* is where a software team plans and tracks its work in Command.",
+        "x-docs-overrides": {
+          "properties.resource_type.example": "command_teamspace"
+        }
+      },
+      "CommandMembershipCompactParentOneOf2": {
+        "type": "object",
+        "properties": {
+          "gid": {
+            "type": "string",
+            "description": "Globally unique identifier of the resource, as a string.",
+            "readOnly": true,
+            "example": "12345",
+            "x-insert-after": false
+          },
+          "resource_type": {
+            "type": "string",
+            "description": "The base type of this resource.",
+            "readOnly": true,
+            "example": "task",
+            "x-insert-after": "gid"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the release.",
+            "example": "Command API v1"
+          }
+        },
+        "description": "A generic Asana Resource, containing a globally unique identifier.A generic Asana Resource, containing a globally unique identifier.\nA *release* groups Command tickets that ship together.",
+        "x-docs-overrides": {
+          "properties.resource_type.example": "command_release"
+        }
+      },
+      "CommandMembershipCompactParentOneOf3": {
+        "type": "object",
+        "properties": {
+          "gid": {
+            "type": "string",
+            "description": "Globally unique identifier of the resource, as a string.",
+            "readOnly": true,
+            "example": "12345",
+            "x-insert-after": false
+          },
+          "resource_type": {
+            "type": "string",
+            "description": "The base type of this resource.",
+            "readOnly": true,
+            "example": "task",
+            "x-insert-after": "gid"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the ticket.",
+            "example": "Add the to-do endpoints"
+          },
+          "short_id": {
+            "type": "string",
+            "description": "Human-readable ID made of the teamspace\u0027s ticket prefix and a number. \u0060null\u0060 when the ticket has no teamspace.",
+            "nullable": true,
+            "readOnly": true,
+            "example": "CODE-42"
+          }
+        },
+        "description": "A generic Asana Resource, containing a globally unique identifier.A generic Asana Resource, containing a globally unique identifier.\nA *ticket* is a piece of work in a Command teamspace, a release, or both.",
+        "x-docs-overrides": {
+          "properties.resource_type.example": "command_ticket"
         }
       },
       "CommandTicketResponseDependenciesItemOneOf1": {
@@ -52052,6 +52583,32 @@
           "properties.resource_type.example": "user"
         }
       },
+      "CommandMembershipCompactMember": {
+        "type": "object",
+        "properties": {
+          "gid": {
+            "type": "string",
+            "description": "Globally unique identifier of the resource, as a string.",
+            "readOnly": true,
+            "example": "12345",
+            "x-insert-after": false
+          },
+          "resource_type": {
+            "type": "string",
+            "description": "The type of the member (team or user)",
+            "example": "user"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the member",
+            "example": "Greg Sanchez"
+          }
+        },
+        "description": "A generic Asana Resource, containing a globally unique identifier.A generic Asana Resource, containing a globally unique identifier.\nA *member* object represents either a team or user.",
+        "x-docs-overrides": {
+          "properties.resource_type.example": "member"
+        }
+      },
       "CommandReleaseResponseWorkspace": {
         "type": "object",
         "properties": {
@@ -59881,6 +60438,22 @@
           }
         }
       },
+      "CreateCommandMembershipRequest": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CreateCommandMembershipRequestData"
+          }
+        }
+      },
+      "UpdateCommandMembershipRequest": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/UpdateCommandMembershipRequestData"
+          }
+        }
+      },
       "GetEvents412Response": {
         "type": "object",
         "properties": {
@@ -60202,6 +60775,39 @@
           "parent": {
             "type": "string",
             "description": "Globally unique identifier for the project the allocation is on."
+          }
+        }
+      },
+      "CreateCommandMembershipRequestData": {
+        "required": [
+          "parent",
+          "member"
+        ],
+        "type": "object",
+        "properties": {
+          "parent": {
+            "type": "string",
+            "description": "The gid of the Command teamspace, release or ticket to add the member to.",
+            "example": "12345"
+          },
+          "member": {
+            "type": "string",
+            "description": "The gid of the user or team to add.",
+            "example": "67890"
+          },
+          "access_level": {
+            "$ref": "#/components/schemas/CreateCommandMembershipRequestDataAccessLevel"
+          }
+        }
+      },
+      "UpdateCommandMembershipRequestData": {
+        "required": [
+          "access_level"
+        ],
+        "type": "object",
+        "properties": {
+          "access_level": {
+            "$ref": "#/components/schemas/UpdateCommandMembershipRequestDataAccessLevel"
           }
         }
       },
@@ -68579,6 +69185,70 @@
             {
               "value": "cool-gray",
               "name": "CoolGray"
+            }
+          ]
+        }
+      },
+      "CommandMembershipCompactResourceSubtype": {
+        "enum": [
+          "command_teamspace_membership",
+          "command_release_membership",
+          "command_ticket_membership"
+        ],
+        "type": "string",
+        "description": "The subtype of the Command membership.",
+        "readOnly": true,
+        "example": "command_teamspace_membership",
+        "x-ms-enum": {
+          "name": "CommandMembershipCompactResourceSubtype",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "command_teamspace_membership",
+              "name": "CommandTeamspaceMembership"
+            },
+            {
+              "value": "command_release_membership",
+              "name": "CommandReleaseMembership"
+            },
+            {
+              "value": "command_ticket_membership",
+              "name": "CommandTicketMembership"
+            }
+          ]
+        }
+      },
+      "CommandMembershipCompactAccessLevel": {
+        "enum": [
+          "admin",
+          "editor",
+          "commenter",
+          "viewer"
+        ],
+        "type": "string",
+        "description": "The member\u0027s access level on the parent. \u0060null\u0060 for ticket memberships, which do not have access levels.",
+        "nullable": true,
+        "readOnly": true,
+        "example": "editor",
+        "x-ms-enum": {
+          "name": "CommandMembershipCompactAccessLevel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "admin",
+              "name": "Admin"
+            },
+            {
+              "value": "editor",
+              "name": "Editor"
+            },
+            {
+              "value": "commenter",
+              "name": "Commenter"
+            },
+            {
+              "value": "viewer",
+              "name": "Viewer"
             }
           ]
         }
@@ -83707,6 +84377,70 @@
           ]
         }
       },
+      "CreateCommandMembershipRequestDataAccessLevel": {
+        "enum": [
+          "admin",
+          "editor",
+          "commenter",
+          "viewer"
+        ],
+        "type": "string",
+        "description": "The member\u0027s access level. Defaults to the parent\u0027s default access level, or your own level if that is lower. Not accepted for a ticket parent.",
+        "x-ms-enum": {
+          "name": "CreateCommandMembershipRequestDataAccessLevel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "admin",
+              "name": "Admin"
+            },
+            {
+              "value": "editor",
+              "name": "Editor"
+            },
+            {
+              "value": "commenter",
+              "name": "Commenter"
+            },
+            {
+              "value": "viewer",
+              "name": "Viewer"
+            }
+          ]
+        }
+      },
+      "UpdateCommandMembershipRequestDataAccessLevel": {
+        "enum": [
+          "admin",
+          "editor",
+          "commenter",
+          "viewer"
+        ],
+        "type": "string",
+        "description": "The new access level for the member.",
+        "x-ms-enum": {
+          "name": "UpdateCommandMembershipRequestDataAccessLevel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "admin",
+              "name": "Admin"
+            },
+            {
+              "value": "editor",
+              "name": "Editor"
+            },
+            {
+              "value": "commenter",
+              "name": "Commenter"
+            },
+            {
+              "value": "viewer",
+              "name": "Viewer"
+            }
+          ]
+        }
+      },
       "AuditLogActorType": {
         "enum": [
           "user",
@@ -84957,6 +85691,165 @@
           ]
         }
       },
+      "GetCommandMembershipsOptFieldsParameterItem": {
+        "enum": [
+          "access_level",
+          "member",
+          "member.name",
+          "offset",
+          "parent",
+          "path",
+          "resource_subtype",
+          "uri"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetCommandMembershipsOptFieldsParameterItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "access_level",
+              "name": "AccessLevel"
+            },
+            {
+              "value": "member",
+              "name": "Member"
+            },
+            {
+              "value": "member.name",
+              "name": "MemberName"
+            },
+            {
+              "value": "offset",
+              "name": "Offset"
+            },
+            {
+              "value": "parent",
+              "name": "Parent"
+            },
+            {
+              "value": "path",
+              "name": "Path"
+            },
+            {
+              "value": "resource_subtype",
+              "name": "ResourceSubtype"
+            },
+            {
+              "value": "uri",
+              "name": "Uri"
+            }
+          ]
+        }
+      },
+      "CreateCommandMembershipOptFieldsParameterItem": {
+        "enum": [
+          "access_level",
+          "member",
+          "member.name",
+          "parent",
+          "resource_subtype"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "CreateCommandMembershipOptFieldsParameterItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "access_level",
+              "name": "AccessLevel"
+            },
+            {
+              "value": "member",
+              "name": "Member"
+            },
+            {
+              "value": "member.name",
+              "name": "MemberName"
+            },
+            {
+              "value": "parent",
+              "name": "Parent"
+            },
+            {
+              "value": "resource_subtype",
+              "name": "ResourceSubtype"
+            }
+          ]
+        }
+      },
+      "GetCommandMembershipOptFieldsParameterItem": {
+        "enum": [
+          "access_level",
+          "member",
+          "member.name",
+          "parent",
+          "resource_subtype"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetCommandMembershipOptFieldsParameterItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "access_level",
+              "name": "AccessLevel"
+            },
+            {
+              "value": "member",
+              "name": "Member"
+            },
+            {
+              "value": "member.name",
+              "name": "MemberName"
+            },
+            {
+              "value": "parent",
+              "name": "Parent"
+            },
+            {
+              "value": "resource_subtype",
+              "name": "ResourceSubtype"
+            }
+          ]
+        }
+      },
+      "UpdateCommandMembershipOptFieldsParameterItem": {
+        "enum": [
+          "access_level",
+          "member",
+          "member.name",
+          "parent",
+          "resource_subtype"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UpdateCommandMembershipOptFieldsParameterItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "access_level",
+              "name": "AccessLevel"
+            },
+            {
+              "value": "member",
+              "name": "Member"
+            },
+            {
+              "value": "member.name",
+              "name": "MemberName"
+            },
+            {
+              "value": "parent",
+              "name": "Parent"
+            },
+            {
+              "value": "resource_subtype",
+              "name": "ResourceSubtype"
+            }
+          ]
+        }
+      },
       "GetCommandReleasesOptFieldsParameterItem": {
         "enum": [
           "completed_at",
@@ -85504,6 +86397,7 @@
           "dependencies",
           "dependents",
           "description",
+          "due_on",
           "html_description",
           "is_completed",
           "labels",
@@ -85641,6 +86535,10 @@
             {
               "value": "description",
               "name": "Description"
+            },
+            {
+              "value": "due_on",
+              "name": "DueOn"
             },
             {
               "value": "html_description",
@@ -87338,6 +88236,7 @@
           "dependencies",
           "dependents",
           "description",
+          "due_on",
           "html_description",
           "is_completed",
           "labels",
@@ -87475,6 +88374,10 @@
             {
               "value": "description",
               "name": "Description"
+            },
+            {
+              "value": "due_on",
+              "name": "DueOn"
             },
             {
               "value": "html_description",
@@ -87619,6 +88522,7 @@
           "dependencies",
           "dependents",
           "description",
+          "due_on",
           "html_description",
           "is_completed",
           "labels",
@@ -87755,6 +88659,10 @@
               "name": "Description"
             },
             {
+              "value": "due_on",
+              "name": "DueOn"
+            },
+            {
               "value": "html_description",
               "name": "HtmlDescription"
             },
@@ -87885,6 +88793,7 @@
           "dependencies",
           "dependents",
           "description",
+          "due_on",
           "html_description",
           "is_completed",
           "labels",
@@ -88021,6 +88930,10 @@
               "name": "Description"
             },
             {
+              "value": "due_on",
+              "name": "DueOn"
+            },
+            {
               "value": "html_description",
               "name": "HtmlDescription"
             },
@@ -88151,6 +89064,7 @@
           "dependencies",
           "dependents",
           "description",
+          "due_on",
           "html_description",
           "is_completed",
           "labels",
@@ -88287,6 +89201,10 @@
               "name": "Description"
             },
             {
+              "value": "due_on",
+              "name": "DueOn"
+            },
+            {
               "value": "html_description",
               "name": "HtmlDescription"
             },
@@ -88417,6 +89335,7 @@
           "dependencies",
           "dependents",
           "description",
+          "due_on",
           "html_description",
           "is_completed",
           "labels",
@@ -88553,6 +89472,10 @@
               "name": "Description"
             },
             {
+              "value": "due_on",
+              "name": "DueOn"
+            },
+            {
               "value": "html_description",
               "name": "HtmlDescription"
             },
@@ -88683,6 +89606,7 @@
           "dependencies",
           "dependents",
           "description",
+          "due_on",
           "html_description",
           "is_completed",
           "labels",
@@ -88817,6 +89741,10 @@
             {
               "value": "description",
               "name": "Description"
+            },
+            {
+              "value": "due_on",
+              "name": "DueOn"
             },
             {
               "value": "html_description",
@@ -139977,6 +140905,26 @@
           }
         }
       },
+      "CommandMembershipCompactArray": {
+        "description": "Response",
+        "content": {
+          "application/json; charset=UTF-8": {
+            "schema": {
+              "$ref": "#/components/schemas/CommandMembershipCompactArray"
+            }
+          }
+        }
+      },
+      "CommandMembershipCompactData": {
+        "description": "Response",
+        "content": {
+          "application/json; charset=UTF-8": {
+            "schema": {
+              "$ref": "#/components/schemas/CommandMembershipCompactData"
+            }
+          }
+        }
+      },
       "CommandReleaseResponseArray": {
         "description": "Response",
         "content": {
@@ -141771,6 +142719,10 @@
     {
       "name": "Command Labels",
       "description": "A label categorizes Command tickets. Each teamspace has its own labels, so label requests name the teamspace."
+    },
+    {
+      "name": "Command Memberships",
+      "description": "A membership represents a user or team\u0027s direct access to a Command teamspace, release or ticket."
     },
     {
       "name": "Command Releases",

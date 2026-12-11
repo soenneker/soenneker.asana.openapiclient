@@ -112,6 +112,10 @@ namespace Soenneker.Asana.OpenApiClient.Models
         #pragma warning disable CS1591
         Description,
         #pragma warning restore CS1591
+        [EnumMember(Value = "due_on")]
+        #pragma warning disable CS1591
+        DueOn,
+        #pragma warning restore CS1591
         [EnumMember(Value = "html_description")]
         #pragma warning disable CS1591
         HtmlDescription,

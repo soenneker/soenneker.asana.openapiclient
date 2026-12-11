@@ -85,6 +85,8 @@ namespace Soenneker.Asana.OpenApiClient.Models
 #else
         public string Description { get; private set; }
 #endif
+        /// <summary>The day the ticket is due, or `null` when it has no due date.</summary>
+        public Date? DueOn { get; private set; }
         /// <summary>Globally unique identifier of the resource, as a string.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -218,7 +220,7 @@ namespace Soenneker.Asana.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(27)
+            return new Dictionary<string, Action<IParseNode>>(28)
             {
                 { "assignee", n => { Assignee = n.GetObjectValue<global::Soenneker.Asana.OpenApiClient.Models.CommandTicketResponseAssignee>(global::Soenneker.Asana.OpenApiClient.Models.CommandTicketResponseAssignee.CreateFromDiscriminatorValue); } },
                 { "code_changes", n => { CodeChanges = n.GetCollectionOfObjectValues<global::Soenneker.Asana.OpenApiClient.Models.CommandTicketResponseCodeChangesItem>(global::Soenneker.Asana.OpenApiClient.Models.CommandTicketResponseCodeChangesItem.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -229,6 +231,7 @@ namespace Soenneker.Asana.OpenApiClient.Models
                 { "dependencies", n => { Dependencies = n.GetCollectionOfObjectValues<global::Soenneker.Asana.OpenApiClient.Models.CommandTicketResponseDependenciesItem>(global::Soenneker.Asana.OpenApiClient.Models.CommandTicketResponseDependenciesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "dependents", n => { Dependents = n.GetCollectionOfObjectValues<global::Soenneker.Asana.OpenApiClient.Models.CommandTicketResponseDependentsItem>(global::Soenneker.Asana.OpenApiClient.Models.CommandTicketResponseDependentsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
+                { "due_on", n => { DueOn = n.GetDateValue(); } },
                 { "gid", n => { Gid = n.GetStringValue(); } },
                 { "html_description", n => { HtmlDescription = n.GetStringValue(); } },
                 { "is_completed", n => { IsCompleted = n.GetBoolValue(); } },

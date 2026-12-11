@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.Asana.OpenApiClient.Command.Coding_agent_sessions;
 using Soenneker.Asana.OpenApiClient.Command.Coding_agents;
 using Soenneker.Asana.OpenApiClient.Command.Labels;
+using Soenneker.Asana.OpenApiClient.Command.Memberships;
 using Soenneker.Asana.OpenApiClient.Command.Releases;
 using Soenneker.Asana.OpenApiClient.Command.Teamspaces;
 using Soenneker.Asana.OpenApiClient.Command.Tickets;
@@ -35,6 +36,11 @@ namespace Soenneker.Asana.OpenApiClient.Command
         public global::Soenneker.Asana.OpenApiClient.Command.Labels.LabelsRequestBuilder Labels
         {
             get => new global::Soenneker.Asana.OpenApiClient.Command.Labels.LabelsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The memberships property</summary>
+        public global::Soenneker.Asana.OpenApiClient.Command.Memberships.MembershipsRequestBuilder Memberships
+        {
+            get => new global::Soenneker.Asana.OpenApiClient.Command.Memberships.MembershipsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The releases property</summary>
         public global::Soenneker.Asana.OpenApiClient.Command.Releases.ReleasesRequestBuilder Releases

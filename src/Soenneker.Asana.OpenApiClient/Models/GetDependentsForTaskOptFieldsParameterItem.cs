@@ -280,6 +280,10 @@ namespace Soenneker.Asana.OpenApiClient.Models
         #pragma warning disable CS1591
         Dependencies,
         #pragma warning restore CS1591
+        [EnumMember(Value = "dependency_type")]
+        #pragma warning disable CS1591
+        DependencyType,
+        #pragma warning restore CS1591
         [EnumMember(Value = "dependents")]
         #pragma warning disable CS1591
         Dependents,

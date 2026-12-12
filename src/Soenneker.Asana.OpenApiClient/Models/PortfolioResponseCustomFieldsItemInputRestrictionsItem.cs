@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Asana.OpenApiClient.Models
 {
-    /// <summary>*Conditional*. Only relevant for custom fields of type `reference`. This array of strings reflects the allowed types of objects that can be written to a `reference` custom field value.</summary>
+    /// <summary>*Conditional*. Only relevant for custom fields of type `reference`. This array of strings reflects the allowed types of objects that can be written to a `reference` custom field value. Existing fields configured in Asana can also return product-specific source names, such as `contact`, `release`, or `page`. When reference-source interoperability is enabled, configuration writes ignore these names and preserve all saved product-specific sources, even when omitted. Updates containing only product-specific names leave the configuration unchanged; creation still requires a supported generic source. With interoperability disabled, the API uses its original input validation. Generic Records writes use `recorditem`; reads return `record`.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PortfolioResponseCustomFieldsItemInputRestrictionsItem
     {
@@ -30,6 +30,46 @@ namespace Soenneker.Asana.OpenApiClient.Models
         [EnumMember(Value = "record")]
         #pragma warning disable CS1591
         Record,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "note")]
+        #pragma warning disable CS1591
+        Note,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "customrecordtype")]
+        #pragma warning disable CS1591
+        Customrecordtype,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "commandticket")]
+        #pragma warning disable CS1591
+        Commandticket,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "serviceticket")]
+        #pragma warning disable CS1591
+        Serviceticket,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "contact")]
+        #pragma warning disable CS1591
+        Contact,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "release")]
+        #pragma warning disable CS1591
+        Release,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "article")]
+        #pragma warning disable CS1591
+        Article,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "page")]
+        #pragma warning disable CS1591
+        Page,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "meeting")]
+        #pragma warning disable CS1591
+        Meeting,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "artifact")]
+        #pragma warning disable CS1591
+        Artifact,
         #pragma warning restore CS1591
     }
 }

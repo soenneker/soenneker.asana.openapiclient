@@ -17,12 +17,17 @@ namespace Soenneker.Asana.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("dependency_type") is null) { _explicitNullValueDependencyType = default!; _explicitNullProperties?.Remove("dependency_type"); }
+            else if (parseNode.GetChildNode("dependency_type") is { } nullNodeDependencyType && nullNodeDependencyType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DependencyType = null;
             if (parseNode.GetChildNode("dependents") is null) { _explicitNullValueDependents = default!; _explicitNullProperties?.Remove("dependents"); }
             else if (parseNode.GetChildNode("dependents") is { } nullNodeDependents && nullNodeDependents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Dependents = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The type to use for new dependencies created by this request. Existing dependencies keep their type, even when a different type is supplied.</summary>
+        public global::Soenneker.Asana.OpenApiClient.Models.DependencyTypeRequestDependencyType? DependencyType { get => _explicitNullValueDependencyType; set { _explicitNullValueDependencyType = value; AdditionalData?.Remove("dependency_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dependency_type"); else _explicitNullProperties?.Remove("dependency_type"); } }
+        private global::Soenneker.Asana.OpenApiClient.Models.DependencyTypeRequestDependencyType? _explicitNullValueDependencyType = default!;
         /// <summary>An array of task gids that are dependents of the given task.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -58,6 +63,7 @@ namespace Soenneker.Asana.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "dependency_type", n => { var parsed = n.GetEnumValue<global::Soenneker.Asana.OpenApiClient.Models.DependencyTypeRequestDependencyType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDependencyType = default; _explicitNullProperties?.Remove("dependency_type"); AdditionalData["dependency_type"] = unknown; } else { DependencyType = parsed; AdditionalData.Remove("dependency_type"); } } },
                 { "dependents", n => { Dependents = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
@@ -68,6 +74,7 @@ namespace Soenneker.Asana.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteEnumValue<global::Soenneker.Asana.OpenApiClient.Models.DependencyTypeRequestDependencyType>("dependency_type", DependencyType);
             writer.WriteCollectionOfPrimitiveValues<string>("dependents", Dependents);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

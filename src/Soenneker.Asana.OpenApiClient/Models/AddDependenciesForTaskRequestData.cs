@@ -19,6 +19,8 @@ namespace Soenneker.Asana.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("dependencies") is null) { _explicitNullValueDependencies = default!; _explicitNullProperties?.Remove("dependencies"); }
             else if (parseNode.GetChildNode("dependencies") is { } nullNodeDependencies && nullNodeDependencies.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Dependencies = null;
+            if (parseNode.GetChildNode("dependency_type") is null) { _explicitNullValueDependencyType = default!; _explicitNullProperties?.Remove("dependency_type"); }
+            else if (parseNode.GetChildNode("dependency_type") is { } nullNodeDependencyType && nullNodeDependencyType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DependencyType = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -33,6 +35,9 @@ namespace Soenneker.Asana.OpenApiClient.Models
         public List<string> Dependencies { get => _explicitNullValueDependencies; set { _explicitNullValueDependencies = value; AdditionalData?.Remove("dependencies"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dependencies"); else _explicitNullProperties?.Remove("dependencies"); } }
         private List<string> _explicitNullValueDependencies = default!;
 #endif
+        /// <summary>The type to use for new dependencies created by this request. Existing dependencies keep their type, even when a different type is supplied.</summary>
+        public global::Soenneker.Asana.OpenApiClient.Models.DependencyTypeRequestDependencyType? DependencyType { get => _explicitNullValueDependencyType; set { _explicitNullValueDependencyType = value; AdditionalData?.Remove("dependency_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dependency_type"); else _explicitNullProperties?.Remove("dependency_type"); } }
+        private global::Soenneker.Asana.OpenApiClient.Models.DependencyTypeRequestDependencyType? _explicitNullValueDependencyType = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Asana.OpenApiClient.Models.AddDependenciesForTaskRequestData"/> and sets the default values.
         /// </summary>
@@ -59,6 +64,7 @@ namespace Soenneker.Asana.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "dependencies", n => { Dependencies = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "dependency_type", n => { var parsed = n.GetEnumValue<global::Soenneker.Asana.OpenApiClient.Models.DependencyTypeRequestDependencyType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDependencyType = default; _explicitNullProperties?.Remove("dependency_type"); AdditionalData["dependency_type"] = unknown; } else { DependencyType = parsed; AdditionalData.Remove("dependency_type"); } } },
             };
         }
         /// <summary>
@@ -69,6 +75,7 @@ namespace Soenneker.Asana.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("dependencies", Dependencies);
+            writer.WriteEnumValue<global::Soenneker.Asana.OpenApiClient.Models.DependencyTypeRequestDependencyType>("dependency_type", DependencyType);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

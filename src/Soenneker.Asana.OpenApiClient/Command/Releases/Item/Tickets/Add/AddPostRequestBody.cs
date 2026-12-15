@@ -27,12 +27,12 @@ namespace Soenneker.Asana.OpenApiClient.Command.Releases.Item.Tickets.Add
         /// <summary>The data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseTicketsRequest? Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
-        private global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseTicketsRequest? _explicitNullValueData = default!;
+        public global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseAddTicketsRequest? Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
+        private global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseAddTicketsRequest? _explicitNullValueData = default!;
 #nullable restore
 #else
-        public global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseTicketsRequest Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
-        private global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseTicketsRequest _explicitNullValueData = default!;
+        public global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseAddTicketsRequest Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
+        private global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseAddTicketsRequest _explicitNullValueData = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Asana.OpenApiClient.Command.Releases.Item.Tickets.Add.AddPostRequestBody"/> and sets the default values.
@@ -59,7 +59,7 @@ namespace Soenneker.Asana.OpenApiClient.Command.Releases.Item.Tickets.Add
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetObjectValue<global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseTicketsRequest>(global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseTicketsRequest.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = n.GetObjectValue<global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseAddTicketsRequest>(global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseAddTicketsRequest.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -69,7 +69,7 @@ namespace Soenneker.Asana.OpenApiClient.Command.Releases.Item.Tickets.Add
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseTicketsRequest>("data", Data);
+            writer.WriteObjectValue<global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseAddTicketsRequest>("data", Data);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

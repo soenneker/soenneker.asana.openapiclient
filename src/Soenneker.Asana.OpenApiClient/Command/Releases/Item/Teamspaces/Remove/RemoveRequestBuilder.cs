@@ -34,7 +34,7 @@ namespace Soenneker.Asana.OpenApiClient.Command.Releases.Item.Teamspaces.Remove
         {
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;command_releases:write&lt;/code&gt;Unlinks the release from teamspaces. Unlinking needs edit access to the release and to each teamspace. It also removes that teamspace&apos;s tickets from the release; the tickets stay in their teamspace. Teamspaces that aren&apos;t linked are ignored. The gid of a project that isn&apos;t a release returns 404. Returns the full record of the release.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;command_releases:write&lt;/code&gt;Unlinks the release from teamspaces. Unlinking needs admin access to the release and edit access to each teamspace. It also removes that teamspace&apos;s tickets from the release; the tickets stay in their teamspace. Teamspaces that aren&apos;t linked are ignored. The gid of a project that isn&apos;t a release returns 404. Returns the full record of the release.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseResponseData"/></returns>
         /// <param name="body">The request body</param>
@@ -69,7 +69,7 @@ namespace Soenneker.Asana.OpenApiClient.Command.Releases.Item.Teamspaces.Remove
             return await RequestAdapter.SendAsync<global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseResponseData>(requestInfo, global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseResponseData.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;command_releases:write&lt;/code&gt;Unlinks the release from teamspaces. Unlinking needs edit access to the release and to each teamspace. It also removes that teamspace&apos;s tickets from the release; the tickets stay in their teamspace. Teamspaces that aren&apos;t linked are ignored. The gid of a project that isn&apos;t a release returns 404. Returns the full record of the release.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;command_releases:write&lt;/code&gt;Unlinks the release from teamspaces. Unlinking needs admin access to the release and edit access to each teamspace. It also removes that teamspace&apos;s tickets from the release; the tickets stay in their teamspace. Teamspaces that aren&apos;t linked are ignored. The gid of a project that isn&apos;t a release returns 404. Returns the full record of the release.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -100,7 +100,7 @@ namespace Soenneker.Asana.OpenApiClient.Command.Releases.Item.Teamspaces.Remove
             return new global::Soenneker.Asana.OpenApiClient.Command.Releases.Item.Teamspaces.Remove.RemoveRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;command_releases:write&lt;/code&gt;Unlinks the release from teamspaces. Unlinking needs edit access to the release and to each teamspace. It also removes that teamspace&apos;s tickets from the release; the tickets stay in their teamspace. Teamspaces that aren&apos;t linked are ignored. The gid of a project that isn&apos;t a release returns 404. Returns the full record of the release.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;command_releases:write&lt;/code&gt;Unlinks the release from teamspaces. Unlinking needs admin access to the release and edit access to each teamspace. It also removes that teamspace&apos;s tickets from the release; the tickets stay in their teamspace. Teamspaces that aren&apos;t linked are ignored. The gid of a project that isn&apos;t a release returns 404. Returns the full record of the release.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class RemoveRequestBuilderPostQueryParameters 

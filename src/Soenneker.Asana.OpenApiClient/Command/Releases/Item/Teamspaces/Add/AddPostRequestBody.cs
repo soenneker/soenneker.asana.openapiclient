@@ -27,12 +27,12 @@ namespace Soenneker.Asana.OpenApiClient.Command.Releases.Item.Teamspaces.Add
         /// <summary>The data property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseTeamspacesRequest? Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
-        private global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseTeamspacesRequest? _explicitNullValueData = default!;
+        public global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseAddTeamspacesRequest? Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
+        private global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseAddTeamspacesRequest? _explicitNullValueData = default!;
 #nullable restore
 #else
-        public global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseTeamspacesRequest Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
-        private global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseTeamspacesRequest _explicitNullValueData = default!;
+        public global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseAddTeamspacesRequest Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
+        private global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseAddTeamspacesRequest _explicitNullValueData = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Asana.OpenApiClient.Command.Releases.Item.Teamspaces.Add.AddPostRequestBody"/> and sets the default values.
@@ -59,7 +59,7 @@ namespace Soenneker.Asana.OpenApiClient.Command.Releases.Item.Teamspaces.Add
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "data", n => { Data = n.GetObjectValue<global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseTeamspacesRequest>(global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseTeamspacesRequest.CreateFromDiscriminatorValue); } },
+                { "data", n => { Data = n.GetObjectValue<global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseAddTeamspacesRequest>(global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseAddTeamspacesRequest.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -69,7 +69,7 @@ namespace Soenneker.Asana.OpenApiClient.Command.Releases.Item.Teamspaces.Add
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseTeamspacesRequest>("data", Data);
+            writer.WriteObjectValue<global::Soenneker.Asana.OpenApiClient.Models.CommandReleaseAddTeamspacesRequest>("data", Data);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

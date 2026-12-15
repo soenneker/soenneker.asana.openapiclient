@@ -25,7 +25,7 @@ namespace Soenneker.Asana.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>A comma-separated list of elements to include when duplicating a portfolio.**Auto-included fields (non-configurable)**- Custom field settings- Views (tabs)**Optional fields (configurable)**- description- members- permissions- templates- rules- child_projects- child_portfolios</summary>
+        /// <summary>A comma-separated list of elements to include when duplicating a portfolio.**Auto-included fields (non-configurable)**- Custom field settings- Views (tabs)**Optional fields (configurable)**- description- members- permissions- templates- status_templates- rules- child_projects- child_portfolios</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Include { get => _explicitNullValueInclude; set { _explicitNullValueInclude = value; AdditionalData?.Remove("include"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("include"); else _explicitNullProperties?.Remove("include"); } }

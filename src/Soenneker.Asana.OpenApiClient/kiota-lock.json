@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "DFC1819539421E568FDF0D581F69A5F176655EB47A6087BBC5ED236AE2820A8311EC64A7284A777EBDD01684413E04382D0CC7BE76795AEDB498FF4D46084FEF",
+  "descriptionHash": "DEF46FBE13F1D8A68E895465B80C5B64D2355BD934E28C86F3F8D6765E41D51E1991780F80CAFAF67C574B56F45D9FC3F3D2511917252EC201F4BC848F0BDCBC",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "AsanaOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Asana.OpenApiClient",

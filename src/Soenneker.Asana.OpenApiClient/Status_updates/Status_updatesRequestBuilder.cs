@@ -47,7 +47,7 @@ namespace Soenneker.Asana.OpenApiClient.Status_updates
         {
         }
         /// <summary>
-        /// Returns the compact status update records for all updates on the object.
+        /// Returns the compact status update records for all updates on the object. When requested, `html_text` includes tables and their cell contents as HTML.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Asana.OpenApiClient.Models.StatusUpdateResponseArray"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -115,7 +115,7 @@ namespace Soenneker.Asana.OpenApiClient.Status_updates
             return await RequestAdapter.SendAsync<global::Soenneker.Asana.OpenApiClient.Models.StatusUpdateResponseData>(requestInfo, global::Soenneker.Asana.OpenApiClient.Models.StatusUpdateResponseData.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the compact status update records for all updates on the object.
+        /// Returns the compact status update records for all updates on the object. When requested, `html_text` includes tables and their cell contents as HTML.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -165,7 +165,7 @@ namespace Soenneker.Asana.OpenApiClient.Status_updates
             return new global::Soenneker.Asana.OpenApiClient.Status_updates.Status_updatesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns the compact status update records for all updates on the object.
+        /// Returns the compact status update records for all updates on the object. When requested, `html_text` includes tables and their cell contents as HTML.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Status_updatesRequestBuilderGetQueryParameters 

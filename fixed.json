@@ -19320,7 +19320,7 @@
           "Status updates"
         ],
         "summary": "Get a status update",
-        "description": "Returns the complete record for a single status update.",
+        "description": "Returns the complete record for a single status update. When requested, \u0060html_text\u0060 includes tables and their cell contents as HTML.",
         "operationId": "GetStatus",
         "parameters": [
           {
@@ -19436,7 +19436,7 @@
           "Status updates"
         ],
         "summary": "Get status updates from an object",
-        "description": "Returns the compact status update records for all updates on the object.",
+        "description": "Returns the compact status update records for all updates on the object. When requested, \u0060html_text\u0060 includes tables and their cell contents as HTML.",
         "operationId": "GetStatusesForObject",
         "parameters": [
           {
@@ -38543,6 +38543,11 @@
             "type": "string",
             "description": "A string identifying a user. This can either be the string \u0022me\u0022, an email, or the gid of a user.",
             "example": "12345"
+          },
+          "is_admin": {
+            "type": "boolean",
+            "description": "Whether the user should be a team admin. Sets team adminship when adding a new member or upgrading a limited-access member, and grants (\u0060true\u0060) or revokes (\u0060false\u0060) adminship for an existing full member. When omitted, new members are added as non-admins and an existing member\u0027s admin status is unchanged. Only supported for teams in organizations.",
+            "example": true
           }
         },
         "description": "A user identification object for specification with the addUser/removeUser endpoints."

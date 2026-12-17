@@ -67,7 +67,7 @@ namespace Soenneker.Asana.OpenApiClient.Status_updates.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Asana.OpenApiClient.Models.EmptyResponseData>(requestInfo, global::Soenneker.Asana.OpenApiClient.Models.EmptyResponseData.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the complete record for a single status update.
+        /// Returns the complete record for a single status update. When requested, `html_text` includes tables and their cell contents as HTML.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Asana.OpenApiClient.Models.StatusUpdateResponseData"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -119,7 +119,7 @@ namespace Soenneker.Asana.OpenApiClient.Status_updates.Item
             return requestInfo;
         }
         /// <summary>
-        /// Returns the complete record for a single status update.
+        /// Returns the complete record for a single status update. When requested, `html_text` includes tables and their cell contents as HTML.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -147,7 +147,7 @@ namespace Soenneker.Asana.OpenApiClient.Status_updates.Item
             return new global::Soenneker.Asana.OpenApiClient.Status_updates.Item.WithStatusUpdateGItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns the complete record for a single status update.
+        /// Returns the complete record for a single status update. When requested, `html_text` includes tables and their cell contents as HTML.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithStatusUpdateGItemRequestBuilderGetQueryParameters 

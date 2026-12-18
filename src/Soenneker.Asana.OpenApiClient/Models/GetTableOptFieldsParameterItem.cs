@@ -8,6 +8,10 @@ namespace Soenneker.Asana.OpenApiClient.Models
     public enum GetTableOptFieldsParameterItem
     #pragma warning restore CS1591
     {
+        [EnumMember(Value = "archived")]
+        #pragma warning disable CS1591
+        Archived,
+        #pragma warning restore CS1591
         [EnumMember(Value = "created_at")]
         #pragma warning disable CS1591
         CreatedAt,

@@ -21447,6 +21447,7 @@
               }
             },
             "example": [
+              "archived",
               "created_at",
               "custom_field_settings",
               "custom_field_settings.custom_field",
@@ -21550,6 +21551,7 @@
               }
             },
             "example": [
+              "archived",
               "created_at",
               "custom_field_settings",
               "custom_field_settings.custom_field",
@@ -21664,6 +21666,7 @@
               }
             },
             "example": [
+              "archived",
               "created_at",
               "custom_field_settings",
               "custom_field_settings.custom_field",
@@ -21749,6 +21752,7 @@
               }
             },
             "example": [
+              "archived",
               "created_at",
               "custom_field_settings",
               "custom_field_settings.custom_field",
@@ -36999,6 +37003,12 @@
             "type": "string",
             "description": "The name of the table.",
             "example": "Vendor contracts"
+          },
+          "archived": {
+            "type": "boolean",
+            "description": "True if the table is archived, false if not.",
+            "readOnly": true,
+            "example": false
           },
           "modified_at": {
             "type": "string",
@@ -127177,6 +127187,7 @@
       },
       "GetTablesForWorkspaceOptFieldsParameterItem": {
         "enum": [
+          "archived",
           "created_at",
           "custom_field_settings",
           "custom_field_settings.custom_field",
@@ -127221,6 +127232,10 @@
           "name": "GetTablesForWorkspaceOptFieldsParameterItem",
           "modelAsString": false,
           "values": [
+            {
+              "value": "archived",
+              "name": "Archived"
+            },
             {
               "value": "created_at",
               "name": "CreatedAt"
@@ -127378,6 +127393,7 @@
       },
       "CreateTableOptFieldsParameterItem": {
         "enum": [
+          "archived",
           "created_at",
           "custom_field_settings",
           "custom_field_settings.custom_field",
@@ -127419,6 +127435,10 @@
           "name": "CreateTableOptFieldsParameterItem",
           "modelAsString": false,
           "values": [
+            {
+              "value": "archived",
+              "name": "Archived"
+            },
             {
               "value": "created_at",
               "name": "CreatedAt"
@@ -127564,6 +127584,7 @@
       },
       "GetTableOptFieldsParameterItem": {
         "enum": [
+          "archived",
           "created_at",
           "custom_field_settings",
           "custom_field_settings.custom_field",
@@ -127605,6 +127626,10 @@
           "name": "GetTableOptFieldsParameterItem",
           "modelAsString": false,
           "values": [
+            {
+              "value": "archived",
+              "name": "Archived"
+            },
             {
               "value": "created_at",
               "name": "CreatedAt"
@@ -127750,6 +127775,7 @@
       },
       "UpdateTableOptFieldsParameterItem": {
         "enum": [
+          "archived",
           "created_at",
           "custom_field_settings",
           "custom_field_settings.custom_field",
@@ -127791,6 +127817,10 @@
           "name": "UpdateTableOptFieldsParameterItem",
           "modelAsString": false,
           "values": [
+            {
+              "value": "archived",
+              "name": "Archived"
+            },
             {
               "value": "created_at",
               "name": "CreatedAt"

@@ -6238,7 +6238,7 @@
           }
         ],
         "requestBody": {
-          "description": "The enum option object to create.",
+          "description": "The enum option object to create. A request body with \u0060data.name\u0060 is required.",
           "content": {
             "application/json; charset=UTF-8": {
               "schema": {
@@ -7580,7 +7580,7 @@
           "Goals"
         ],
         "summary": "Get goals",
-        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Egoals:read\u003C/code\u003E\n\nReturns compact goal records.",
+        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Egoals:read\u003C/code\u003E\n\nReturns compact goal records.\n\nSpecify one of these contexts:\n\n- \u0060portfolio\u0060: goals supported by the portfolio.\n- \u0060project\u0060: goals supported by the project.\n- \u0060team\u0060: goals associated with the team. You can also specify\n  \u0060time_periods\u0060. \u0060is_workspace_level=true\u0060 cannot be combined with\n  \u0060team\u0060.\n- \u0060workspace\u0060: goals in the workspace. You can also specify\n  \u0060time_periods\u0060 and \u0060is_workspace_level\u0060.\n\nSpecify only one of \u0060portfolio\u0060 and \u0060project\u0060. When either is\nspecified, the other filters are ignored. When \u0060team\u0060 is specified,\n\u0060workspace\u0060 is ignored. A request without any of these contexts returns\n\u0060400 Bad Request\u0060.",
         "operationId": "GetGoals",
         "parameters": [
           {
@@ -7829,7 +7829,7 @@
           "Goals"
         ],
         "summary": "Create a goal",
-        "description": "Creates a new goal in a workspace or team.\n\nReturns the full record of the newly created goal.",
+        "description": "Creates a new goal in a workspace or team.\n\nYou must specify \u0060workspace\u0060, \u0060team\u0060 or both. If you specify both, the\nteam must belong to the workspace. A request with neither returns\n\u0060400 Bad Request\u0060. You must also specify a \u0060time_period\u0060.\n\nReturns the full record of the newly created goal.",
         "operationId": "CreateGoal",
         "parameters": [
           {
@@ -10229,7 +10229,7 @@
           "Portfolio memberships"
         ],
         "summary": "Get multiple portfolio memberships",
-        "description": "Returns a list of portfolio memberships in compact representation. You must specify \u0060portfolio\u0060, \u0060portfolio\u0060 and \u0060user\u0060, or \u0060workspace\u0060 and \u0060user\u0060.",
+        "description": "Returns a list of portfolio memberships in compact representation.\n\nSpecify one of these combinations:\n\n- \u0060portfolio\u0060: all memberships of the portfolio.\n- \u0060portfolio\u0060 and \u0060user\u0060: the user\u0027s membership in the portfolio, if\n  any.\n- \u0060workspace\u0060 and \u0060user\u0060: the user\u0027s portfolio memberships in the\n  workspace.\n\nWhen \u0060portfolio\u0060 is specified, \u0060workspace\u0060 is ignored. A request with\nonly \u0060workspace\u0060, or only \u0060user\u0060, returns \u0060400 Bad Request\u0060. To list a\nportfolio\u0027s memberships, you can also use\n[Get memberships from a portfolio](/reference/getportfoliomembershipsforportfolio).",
         "operationId": "GetPortfolioMemberships",
         "parameters": [
           {
@@ -13549,7 +13549,7 @@
           "Projects"
         ],
         "summary": "Create a project",
-        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Eprojects:write\u003C/code\u003E\n\nCreate a new project in a workspace or team.\n\nEvery project is required to be created in a specific workspace or\norganization, and this cannot be changed once set. Note that you can use\nthe \u0060workspace\u0060 parameter regardless of whether or not it is an\norganization.\n\nIf the workspace for your project is an organization, you must also\nsupply a \u0060team\u0060 to share the project with.\n\nReturns the full record of the newly created project.\n\n**Deprecation notice:** The \u0060team\u0060 parameter and the \u0060private_to_team\u0060\nvalue for \u0060privacy_setting\u0060 are deprecated. When either is included in\nthe request, the \u0060Asana-Change\u0060 response header will indicate an affected\ndeprecation. Clients should switch to using \u0060POST /memberships\u0060 with\n\u0060{ parent: project, member: team }\u0060 to share a project with a team after\ncreation.",
+        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Eprojects:write\u003C/code\u003E\n\nCreate a new project in a workspace or team.\n\nSpecify \u0060workspace\u0060, \u0060team\u0060 or both. You can omit \u0060team\u0060 when you\nspecify \u0060workspace\u0060, including in organizations. If you specify both,\nthe team must belong to the workspace. You cannot change the project\u0027s\nworkspace after creation.\n\nSetting \u0060team\u0060 assigns the project to that team. Access depends on\n\u0060privacy_setting\u0060 and project memberships.\n\nReturns the full record of the newly created project.\n\n**Deprecation notice:** The \u0060team\u0060 parameter and the \u0060private_to_team\u0060\nvalue for \u0060privacy_setting\u0060 are deprecated. Clients should switch to using\n\u0060POST /memberships\u0060 with \u0060{ parent: project, member: team }\u0060 to share a\nproject with a team after creation.",
         "operationId": "CreateProject",
         "parameters": [
           {
@@ -14704,7 +14704,7 @@
           "Projects"
         ],
         "summary": "Create a project in a team",
-        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Eprojects:write\u003C/code\u003E\n\nCreates a project shared with the given team.\n\nReturns the full record of the newly created project.",
+        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Eprojects:write\u003C/code\u003E\n\nCreates a project in the given team, in the team\u0027s workspace or\norganization.\n\nAccess is controlled separately, by \u0060privacy_setting\u0060 and project\nmemberships. To share the project with a team, use \u0060POST /memberships\u0060\nwith \u0060{ parent: project, member: team }\u0060.\n\nReturns the full record of the newly created project.",
         "operationId": "CreateProjectForTeam",
         "parameters": [
           {
@@ -15120,7 +15120,7 @@
           "Projects"
         ],
         "summary": "Create a project in a workspace",
-        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Eprojects:write\u003C/code\u003E\n\nCreates a project in the workspace.\n\nIf the workspace for your project is an organization, you must also\nsupply a team to share the project with.\n\nReturns the full record of the newly created project.",
+        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Eprojects:write\u003C/code\u003E\n\nCreates a project in the workspace.\n\nA \u0060team\u0060 is optional, including in organizations. If you provide one, it\nmust belong to the workspace. Access is controlled separately, by\n\u0060privacy_setting\u0060 and project memberships. To share the project with a\nteam, use \u0060POST /memberships\u0060 with \u0060{ parent: project, member: team }\u0060.\n\nReturns the full record of the newly created project.",
         "operationId": "CreateProjectForWorkspace",
         "parameters": [
           {
@@ -19640,7 +19640,7 @@
           "Stories"
         ],
         "summary": "Get a story",
-        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Estories:read\u003C/code\u003E\n\nReturns the full record for a single story.",
+        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Estories:read\u003C/code\u003E\n\nReturns the full record for a single story.\n\nThis endpoint does not return stories on goals. A request for a goal\nstory returns \u0060404 Not Found\u0060, even when the story appears in the goal\u0027s\nfeed. To read a goal story, list the goal\u0027s stories with\n[Get stories from a goal](/reference/getstoriesforgoal) and match the\nstory\u0027s \u0060gid\u0060.",
         "operationId": "GetStory",
         "parameters": [
           {
@@ -21191,7 +21191,7 @@
           "Stories"
         ],
         "summary": "Create a story on a goal",
-        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Estories:write\u003C/code\u003E\n\nAdds a story to a goal. This endpoint currently only allows for comment\nstories to be created. The comment will be authored by the currently\nauthenticated user, and timestamped when the server receives the request.\n\nReturns the full record for the new story added to the goal.",
+        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Estories:write\u003C/code\u003E\n\nAdds a story to a goal. This endpoint currently only allows for comment\nstories to be created. The comment will be authored by the currently\nauthenticated user, and timestamped when the server receives the request.\n\nReturns the full record for the new story added to the goal, so no\nfurther request is needed to read it. The story cannot be retrieved\nlater with [Get a story](/reference/getstory); to read it again, list\nthe goal\u0027s stories with\n[Get stories from a goal](/reference/getstoriesforgoal) and match the\nstory\u0027s \u0060gid\u0060.",
         "operationId": "CreateStoryForGoal",
         "parameters": [
           {
@@ -23121,7 +23121,7 @@
           "Tasks"
         ],
         "summary": "Get multiple tasks",
-        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Etasks:read\u003C/code\u003E\n\nReturns the compact task records for some filtered set of tasks. Use one or more of the parameters provided to filter the tasks returned. You must specify a \u0060project\u0060 or \u0060tag\u0060 if you do not specify \u0060assignee\u0060 and \u0060workspace\u0060.\n\nFor more complex task retrieval, use [workspaces/{workspace_gid}/tasks/search](/reference/searchtasksforworkspace).",
+        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Etasks:read\u003C/code\u003E\n\nReturns the compact task records for some filtered set of tasks.\n\nSpecify exactly one of these filters:\n\n- \u0060project\u0060: tasks in the project.\n- \u0060section\u0060: tasks in the section.\n- \u0060assignee\u0060 and \u0060workspace\u0060 together: tasks assigned to the user in the\n  workspace.\n\nThese filters cannot be combined. For example, a request with\n\u0060project\u0060, \u0060assignee\u0060 and \u0060workspace\u0060 returns \u0060400 Bad Request\u0060. The\n\u0060completed_since\u0060, \u0060modified_since\u0060 and \u0060custom_type\u0060 parameters can be\nadded to any of these filters.\n\nTo list the tasks for a tag or a user task list, use\n[Get tasks from a tag](/reference/gettasksfortag) or\n[Get tasks from a user task list](/reference/gettasksforusertasklist).\n\nTo combine conditions, such as tasks assigned to a user within a\nproject, use\n[workspaces/{workspace_gid}/tasks/search](/reference/searchtasksforworkspace).",
         "operationId": "GetTasks",
         "parameters": [
           {
@@ -23133,7 +23133,7 @@
           {
             "name": "assignee",
             "in": "query",
-            "description": "The assignee to filter tasks on. If searching for unassigned tasks, assignee.any = null can be specified.\n*Note: If you specify \u0060assignee\u0060, you must also specify the \u0060workspace\u0060 to filter on.*",
+            "description": "The assignee to filter tasks on.\n*Note: If you specify \u0060assignee\u0060, you must also specify the \u0060workspace\u0060 to filter on.*",
             "schema": {
               "type": "string"
             },
@@ -23143,7 +23143,7 @@
           {
             "name": "project",
             "in": "query",
-            "description": "The project to filter tasks on.",
+            "description": "The project to filter tasks on.\n*Note: \u0060project\u0060 cannot be combined with \u0060section\u0060, \u0060assignee\u0060 or \u0060workspace\u0060.*",
             "schema": {
               "type": "string"
             },
@@ -23153,7 +23153,7 @@
           {
             "name": "section",
             "in": "query",
-            "description": "The section to filter tasks on.",
+            "description": "The section to filter tasks on.\n*Note: \u0060section\u0060 cannot be combined with \u0060project\u0060, \u0060assignee\u0060 or \u0060workspace\u0060.*",
             "schema": {
               "type": "string"
             },
@@ -29249,7 +29249,7 @@
           "Time tracking entries"
         ],
         "summary": "Get time tracking entries for a task",
-        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Etime_tracking_entries:read\u003C/code\u003E\n\nReturns time tracking entries for a given task.",
+        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Etime_tracking_entries:read\u003C/code\u003E\n\nReturns time tracking entries for a given task. Use \u0060entered_on_start_date\u0060\nand \u0060entered_on_end_date\u0060 to limit the results to a date range.\n\nTo filter a task\u0027s entries by attributed project, portfolio or user, use\n[Get multiple time tracking entries](/reference/gettimetrackingentries)\nwith the \u0060task\u0060 parameter.",
         "operationId": "GetTimeTrackingEntriesForTask",
         "parameters": [
           {
@@ -29257,6 +29257,26 @@
           },
           {
             "$ref": "#/components/parameters/offset"
+          },
+          {
+            "name": "entered_on_start_date",
+            "in": "query",
+            "description": "Only return entries entered on or after this date.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "example": "2025-01-01"
+          },
+          {
+            "name": "entered_on_end_date",
+            "in": "query",
+            "description": "Only return entries entered on or before this date.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "example": "2025-12-31"
           },
           {
             "name": "opt_fields",
@@ -30360,7 +30380,7 @@
           "Users"
         ],
         "summary": "Get multiple users",
-        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Eusers:read\u003C/code\u003E\n\nReturns the user records for all users in all workspaces and organizations accessible to the authenticated user. Accepts an optional workspace ID parameter.\nResults are sorted by user ID.",
+        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Eusers:read\u003C/code\u003E\n\nReturns the user records for users accessible to the authenticated\nuser. Results are sorted by user ID.\n\nSpecify \u0060workspace\u0060 or \u0060team\u0060 to scope the results. If both are\nspecified, \u0060team\u0060 takes precedence and the results contain the team\u0027s\nmembers.\n\nTo paginate with \u0060limit\u0060, you must specify \u0060workspace\u0060 or \u0060team\u0060.\nOtherwise the request returns \u0060400 Bad Request\u0060.\n\nWithout \u0060workspace\u0060, \u0060team\u0060 or \u0060limit\u0060, the request returns users from\nall workspaces and organizations the authenticated user belongs to.\nWhen the \u0060cross_workspace_deprecation\u0060 change is enabled for the\nrequest, for example with the \u0060Asana-Enable\u0060 header, and the\nauthenticated user belongs to more than one workspace, this request\nreturns \u0060400 Bad Request\u0060 instead. Specify \u0060workspace\u0060 or \u0060team\u0060 to\navoid this.",
         "operationId": "GetUsers",
         "parameters": [
           {
@@ -33380,6 +33400,9 @@
         }
       },
       "EnumOptionRequest": {
+        "required": [
+          "name"
+        ],
         "type": "object",
         "properties": {
           "gid": {
@@ -33413,12 +33436,12 @@
           },
           "insert_before": {
             "type": "string",
-            "description": "An existing enum option within this custom field before which the new enum option should be inserted. Cannot be provided together with after_enum_option.",
+            "description": "An existing enum option within this custom field before which the new enum option should be inserted. Cannot be provided together with insert_after.",
             "example": "12345"
           },
           "insert_after": {
             "type": "string",
-            "description": "An existing enum option within this custom field after which the new enum option should be inserted. Cannot be provided together with before_enum_option.",
+            "description": "An existing enum option within this custom field after which the new enum option should be inserted. Cannot be provided together with insert_before.",
             "example": "12345"
           }
         },
@@ -33547,6 +33570,10 @@
         "description": "A generic Asana Resource, containing a globally unique identifier."
       },
       "GoalMetricRequest": {
+        "required": [
+          "precision",
+          "unit"
+        ],
         "type": "object",
         "properties": {
           "gid": {
@@ -33568,7 +33595,7 @@
           },
           "precision": {
             "type": "integer",
-            "description": "*Conditional*. Only relevant for goal metrics of type \u0060Number\u0060. This field dictates the number of places after the decimal to round to, i.e. 0 is integer values, 1 rounds to the nearest tenth, and so on. Must be between 0 and 6, inclusive.\nFor percentage format, this may be unintuitive, as a value of 0.25 has a precision of 0, while a value of 0.251 has a precision of 1. This is due to 0.25 being displayed as 25%.",
+            "description": "The number of places after the decimal to round to, i.e. 0 is integer values, 1 rounds to the nearest tenth, and so on. Must be between 0 and 6, inclusive.\nFor percentage format, this may be unintuitive, as a value of 0.25 has a precision of 0, while a value of 0.251 has a precision of 1. This is due to 0.25 being displayed as 25%.",
             "example": 2
           },
           "unit": {
@@ -33576,23 +33603,23 @@
           },
           "currency_code": {
             "type": "string",
-            "description": "ISO 4217 currency code to format this custom field. This will be null if the \u0060unit\u0060 is not \u0060currency\u0060.",
+            "description": "*Conditional*. ISO 4217 currency code to format this goal metric. Required when \u0060unit\u0060 is \u0060currency\u0060. This will be null if the \u0060unit\u0060 is not \u0060currency\u0060.",
             "nullable": true,
             "example": "EUR"
           },
           "initial_number_value": {
             "type": "number",
-            "description": "This number is the start value of a goal metric of type number.",
+            "description": "*Conditional*. This number is the start value of a goal metric of type number. Required when setting a metric whose \u0060progress_source\u0060 is \u0060manual\u0060 (the default) or \u0060external\u0060, and must be omitted for other progress sources.",
             "example": 5.2
           },
           "target_number_value": {
             "type": "number",
-            "description": "This number is the end value of a goal metric of type number. This number cannot equal \u0060initial_number_value\u0060.",
+            "description": "*Conditional*. This number is the end value of a goal metric of type number. This number cannot equal \u0060initial_number_value\u0060. Required when setting a metric whose \u0060progress_source\u0060 is \u0060manual\u0060 (the default) or \u0060external\u0060, and must be omitted for other progress sources.",
             "example": 10.2
           },
           "current_number_value": {
             "type": "number",
-            "description": "This number is the current value of a goal metric of type number.",
+            "description": "*Conditional*. This number is the current value of a goal metric of type number. When setting a metric, it must be omitted unless \u0060progress_source\u0060 is \u0060manual\u0060 (the default) or \u0060external\u0060.",
             "example": 8.12
           },
           "current_display_value": {
@@ -35097,7 +35124,7 @@
           },
           "team": {
             "type": "string",
-            "description": "*Deprecated:* The team to share this project with is deprecated. Use \u0060POST /memberships\u0060 with \u0060{ parent: project, member: team }\u0060 to share a project with a team after creation.",
+            "description": "*Deprecated:* The team to assign this project to. To share a project with a team, use \u0060POST /memberships\u0060 with \u0060{ parent: project, member: team }\u0060.",
             "deprecated": true,
             "example": "12345"
           },
@@ -37959,7 +37986,7 @@
           },
           "parent": {
             "type": "string",
-            "description": "Gid of a task.",
+            "description": "Gid of a task. When creating a task, the new task becomes a subtask of this parent. To change or remove an existing task\u0027s parent, use [setParentForTask](/reference/setparentfortask): updateTask accepts only the task\u0027s current parent and returns \u0060400 Bad Request\u0060 for any other value.",
             "nullable": true,
             "x-env-variable": true,
             "example": "12345"
@@ -38240,7 +38267,7 @@
           },
           "parent": {
             "type": "string",
-            "description": "Gid of a task.",
+            "description": "Gid of a task. When creating a task, the new task becomes a subtask of this parent. To change or remove an existing task\u0027s parent, use [setParentForTask](/reference/setparentfortask): updateTask accepts only the task\u0027s current parent and returns \u0060400 Bad Request\u0060 for any other value.",
             "nullable": true,
             "x-env-variable": true,
             "example": "12345"
@@ -38531,17 +38558,20 @@
         "properties": {
           "parent": {
             "type": "string",
-            "description": "The new parent of the task, or \u0060null\u0060 for no parent.",
+            "description": "The new parent of the task, or JSON \u0060null\u0060 to remove the task\u0027s current parent. This property is required, including when its value is \u0060null\u0060.",
+            "nullable": true,
             "example": "987654"
           },
           "insert_after": {
             "type": "string",
-            "description": "A subtask of the parent to insert the task after, or \u0060null\u0060 to insert at the beginning of the list.",
-            "example": "null"
+            "description": "A subtask of the parent to insert the task after, or JSON \u0060null\u0060 to insert at the beginning of the list. Cannot be provided together with \u0060insert_before\u0060, even when either value is \u0060null\u0060.",
+            "nullable": true,
+            "example": "124816"
           },
           "insert_before": {
             "type": "string",
-            "description": "A subtask of the parent to insert the task before, or \u0060null\u0060 to insert at the end of the list.",
+            "description": "A subtask of the parent to insert the task before, or JSON \u0060null\u0060 to insert at the end of the list. Cannot be provided together with \u0060insert_after\u0060, even when either value is \u0060null\u0060.",
+            "nullable": true,
             "example": "124816"
           }
         }
@@ -45993,7 +46023,7 @@
           },
           "precision": {
             "type": "integer",
-            "description": "*Conditional*. Only relevant for goal metrics of type \u0060Number\u0060. This field dictates the number of places after the decimal to round to, i.e. 0 is integer values, 1 rounds to the nearest tenth, and so on. Must be between 0 and 6, inclusive.\nFor percentage format, this may be unintuitive, as a value of 0.25 has a precision of 0, while a value of 0.251 has a precision of 1. This is due to 0.25 being displayed as 25%.",
+            "description": "The number of places after the decimal to round to, i.e. 0 is integer values, 1 rounds to the nearest tenth, and so on. Must be between 0 and 6, inclusive.\nFor percentage format, this may be unintuitive, as a value of 0.25 has a precision of 0, while a value of 0.251 has a precision of 1. This is due to 0.25 being displayed as 25%.",
             "example": 2
           },
           "unit": {
@@ -46001,23 +46031,23 @@
           },
           "currency_code": {
             "type": "string",
-            "description": "ISO 4217 currency code to format this custom field. This will be null if the \u0060unit\u0060 is not \u0060currency\u0060.",
+            "description": "*Conditional*. ISO 4217 currency code to format this goal metric. Required when \u0060unit\u0060 is \u0060currency\u0060. This will be null if the \u0060unit\u0060 is not \u0060currency\u0060.",
             "nullable": true,
             "example": "EUR"
           },
           "initial_number_value": {
             "type": "number",
-            "description": "This number is the start value of a goal metric of type number.",
+            "description": "*Conditional*. This number is the start value of a goal metric of type number. Required when setting a metric whose \u0060progress_source\u0060 is \u0060manual\u0060 (the default) or \u0060external\u0060, and must be omitted for other progress sources.",
             "example": 5.2
           },
           "target_number_value": {
             "type": "number",
-            "description": "This number is the end value of a goal metric of type number. This number cannot equal \u0060initial_number_value\u0060.",
+            "description": "*Conditional*. This number is the end value of a goal metric of type number. This number cannot equal \u0060initial_number_value\u0060. Required when setting a metric whose \u0060progress_source\u0060 is \u0060manual\u0060 (the default) or \u0060external\u0060, and must be omitted for other progress sources.",
             "example": 10.2
           },
           "current_number_value": {
             "type": "number",
-            "description": "This number is the current value of a goal metric of type number.",
+            "description": "*Conditional*. This number is the current value of a goal metric of type number. When setting a metric, it must be omitted unless \u0060progress_source\u0060 is \u0060manual\u0060 (the default) or \u0060external\u0060.",
             "example": 8.12
           },
           "current_display_value": {
@@ -147982,7 +148012,7 @@
         },
         "precision": {
           "type": "integer",
-          "description": "*Conditional*. Only relevant for goal metrics of type \u0060Number\u0060. This field dictates the number of places after the decimal to round to, i.e. 0 is integer values, 1 rounds to the nearest tenth, and so on. Must be between 0 and 6, inclusive.\nFor percentage format, this may be unintuitive, as a value of 0.25 has a precision of 0, while a value of 0.251 has a precision of 1. This is due to 0.25 being displayed as 25%.",
+          "description": "The number of places after the decimal to round to, i.e. 0 is integer values, 1 rounds to the nearest tenth, and so on. Must be between 0 and 6, inclusive.\nFor percentage format, this may be unintuitive, as a value of 0.25 has a precision of 0, while a value of 0.251 has a precision of 1. This is due to 0.25 being displayed as 25%.",
           "example": 2
         },
         "unit": {
@@ -147990,23 +148020,23 @@
         },
         "currency_code": {
           "type": "string",
-          "description": "ISO 4217 currency code to format this custom field. This will be null if the \u0060unit\u0060 is not \u0060currency\u0060.",
+          "description": "*Conditional*. ISO 4217 currency code to format this goal metric. Required when \u0060unit\u0060 is \u0060currency\u0060. This will be null if the \u0060unit\u0060 is not \u0060currency\u0060.",
           "nullable": true,
           "example": "EUR"
         },
         "initial_number_value": {
           "type": "number",
-          "description": "This number is the start value of a goal metric of type number.",
+          "description": "*Conditional*. This number is the start value of a goal metric of type number. Required when setting a metric whose \u0060progress_source\u0060 is \u0060manual\u0060 (the default) or \u0060external\u0060, and must be omitted for other progress sources.",
           "example": 5.2
         },
         "target_number_value": {
           "type": "number",
-          "description": "This number is the end value of a goal metric of type number. This number cannot equal \u0060initial_number_value\u0060.",
+          "description": "*Conditional*. This number is the end value of a goal metric of type number. This number cannot equal \u0060initial_number_value\u0060. Required when setting a metric whose \u0060progress_source\u0060 is \u0060manual\u0060 (the default) or \u0060external\u0060, and must be omitted for other progress sources.",
           "example": 10.2
         },
         "current_number_value": {
           "type": "number",
-          "description": "This number is the current value of a goal metric of type number.",
+          "description": "*Conditional*. This number is the current value of a goal metric of type number. When setting a metric, it must be omitted unless \u0060progress_source\u0060 is \u0060manual\u0060 (the default) or \u0060external\u0060.",
           "example": 8.12
         },
         "current_display_value": {
@@ -151412,7 +151442,7 @@
         },
         "parent": {
           "type": "string",
-          "description": "Gid of a task.",
+          "description": "Gid of a task. When creating a task, the new task becomes a subtask of this parent. To change or remove an existing task\u0027s parent, use [setParentForTask](/reference/setparentfortask): updateTask accepts only the task\u0027s current parent and returns \u0060400 Bad Request\u0060 for any other value.",
           "nullable": true,
           "x-env-variable": true,
           "example": "12345"

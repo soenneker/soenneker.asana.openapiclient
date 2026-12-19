@@ -10179,7 +10179,7 @@ components:
             An existing enum option within this custom field
             before which the new enum option should be
             inserted. Cannot be provided together with
-            after_enum_option.
+            insert_after.
           example: '12345'
         insert_after:
           type: string
@@ -10187,9 +10187,11 @@ components:
             An existing enum option within this custom field
             after which the new enum option should be inserted.
             Cannot be provided together with
-            before_enum_option.
+            insert_before.
           example: '12345'
       x-docs-overrides: *id004
+      required:
+        - name
     Error:
       type: object
       properties:
@@ -10657,8 +10659,7 @@ components:
             - number
         precision:
           description: >-
-            *Conditional*. Only relevant for goal metrics of type `Number`. This field
-            dictates the number of places after the decimal to round to, i.e.
+            The number of places after the decimal to round to, i.e.
             0 is integer values, 1 rounds to the nearest tenth, and so on.
             Must be between 0 and 6, inclusive.
 
@@ -10677,27 +10678,34 @@ components:
             - percentage
         currency_code:
           description: >-
-            ISO 4217 currency code to format this custom field. This will be
-            null if the `unit` is not `currency`.
+            *Conditional*. ISO 4217 currency code to format this goal metric.
+            Required when `unit` is `currency`. This will be null if the
+            `unit` is not `currency`.
           type: string
           nullable: true
           example: EUR
         initial_number_value:
           description: >-
-            This number is the start value of a goal metric of
-            type number.
+            *Conditional*. This number is the start value of a goal metric of
+            type number. Required when setting a metric whose
+            `progress_source` is `manual` (the default) or `external`, and
+            must be omitted for other progress sources.
           type: number
           example: 5.2
         target_number_value:
           description: >-
-            This number is the end value of a goal metric of
+            *Conditional*. This number is the end value of a goal metric of
             type number. This number cannot equal `initial_number_value`.
+            Required when setting a metric whose `progress_source` is
+            `manual` (the default) or `external`, and must be omitted for
+            other progress sources.
           type: number
           example: 10.2
         current_number_value:
           description: >-
-            This number is the current value of a goal metric of
-            type number.
+            *Conditional*. This number is the current value of a goal metric
+            of type number. When setting a metric, it must be omitted unless
+            `progress_source` is `manual` (the default) or `external`.
           type: number
           example: 8.12
         current_display_value:
@@ -10836,8 +10844,7 @@ components:
             - number
         precision:
           description: >-
-            *Conditional*. Only relevant for goal metrics of type `Number`. This field
-            dictates the number of places after the decimal to round to, i.e.
+            The number of places after the decimal to round to, i.e.
             0 is integer values, 1 rounds to the nearest tenth, and so on.
             Must be between 0 and 6, inclusive.
 
@@ -10856,27 +10863,34 @@ components:
             - percentage
         currency_code:
           description: >-
-            ISO 4217 currency code to format this custom field. This will be
-            null if the `unit` is not `currency`.
+            *Conditional*. ISO 4217 currency code to format this goal metric.
+            Required when `unit` is `currency`. This will be null if the
+            `unit` is not `currency`.
           type: string
           nullable: true
           example: EUR
         initial_number_value:
           description: >-
-            This number is the start value of a goal metric of
-            type number.
+            *Conditional*. This number is the start value of a goal metric of
+            type number. Required when setting a metric whose
+            `progress_source` is `manual` (the default) or `external`, and
+            must be omitted for other progress sources.
           type: number
           example: 5.2
         target_number_value:
           description: >-
-            This number is the end value of a goal metric of
+            *Conditional*. This number is the end value of a goal metric of
             type number. This number cannot equal `initial_number_value`.
+            Required when setting a metric whose `progress_source` is
+            `manual` (the default) or `external`, and must be omitted for
+            other progress sources.
           type: number
           example: 10.2
         current_number_value:
           description: >-
-            This number is the current value of a goal metric of
-            type number.
+            *Conditional*. This number is the current value of a goal metric
+            of type number. When setting a metric, it must be omitted unless
+            `progress_source` is `manual` (the default) or `external`.
           type: number
           example: 8.12
         current_display_value:
@@ -10910,6 +10924,9 @@ components:
             If false, we treat all supporting objects as equally weighted
           type: boolean
           example: false
+      required:
+        - precision
+        - unit
     GoalRemoveSubgoalRequest:
       type: object
       required:
@@ -11523,9 +11540,7 @@ components:
                 - number
             precision:
               description: >-
-                *Conditional*. Only relevant for goal metrics of type `Number`. This
-                field
-                dictates the number of places after the decimal to round to, i.e.
+                The number of places after the decimal to round to, i.e.
                 0 is integer values, 1 rounds to the nearest tenth, and so on.
                 Must be between 0 and 6, inclusive.
 
@@ -11544,27 +11559,34 @@ components:
                 - percentage
             currency_code:
               description: >-
-                ISO 4217 currency code to format this custom field. This will be
-                null if the `unit` is not `currency`.
+                *Conditional*. ISO 4217 currency code to format this goal metric.
+                Required when `unit` is `currency`. This will be null if the
+                `unit` is not `currency`.
               type: string
               nullable: true
               example: EUR
             initial_number_value:
               description: >-
-                This number is the start value of a goal metric of
-                type number.
+                *Conditional*. This number is the start value of a goal metric of
+                type number. Required when setting a metric whose
+                `progress_source` is `manual` (the default) or `external`, and
+                must be omitted for other progress sources.
               type: number
               example: 5.2
             target_number_value:
               description: >-
-                This number is the end value of a goal metric of
+                *Conditional*. This number is the end value of a goal metric of
                 type number. This number cannot equal `initial_number_value`.
+                Required when setting a metric whose `progress_source` is
+                `manual` (the default) or `external`, and must be omitted for
+                other progress sources.
               type: number
               example: 10.2
             current_number_value:
               description: >-
-                This number is the current value of a goal metric of
-                type number.
+                *Conditional*. This number is the current value of a goal metric
+                of type number. When setting a metric, it must be omitted unless
+                `progress_source` is `manual` (the default) or `external`.
               type: number
               example: 8.12
             current_display_value:
@@ -26199,9 +26221,9 @@ components:
           example: '12345'
         team:
           description: >-
-            *Deprecated:* The team to share this project with is deprecated.
-            Use `POST /memberships` with `{ parent: project, member: team }`
-            to share a project with a team after creation.
+            *Deprecated:* The team to assign this project to. To share a
+            project with a team, use `POST /memberships` with
+            `{ parent: project, member: team }`.
           deprecated: true
           type: string
           example: '12345'
@@ -43603,7 +43625,11 @@ components:
           readOnly: false
           x-env-variable: true
           description: >-
-            Gid of a task.
+            Gid of a task. When creating a task, the new task becomes a
+            subtask of this parent. To change or remove an existing task's
+            parent, use [setParentForTask](/reference/setparentfortask):
+            updateTask accepts only the task's current parent and returns
+            `400 Bad Request` for any other value.
           example: '12345'
           nullable: true
       x-docs-overrides: *id016
@@ -44278,7 +44304,11 @@ components:
           readOnly: false
           x-env-variable: true
           description: >-
-            Gid of a task.
+            Gid of a task. When creating a task, the new task becomes a
+            subtask of this parent. To change or remove an existing task's
+            parent, use [setParentForTask](/reference/setparentfortask):
+            updateTask accepts only the task's current parent and returns
+            `400 Bad Request` for any other value.
           example: '12345'
           nullable: true
         followers:
@@ -44996,7 +45026,11 @@ components:
           readOnly: false
           x-env-variable: true
           description: >-
-            Gid of a task.
+            Gid of a task. When creating a task, the new task becomes a
+            subtask of this parent. To change or remove an existing task's
+            parent, use [setParentForTask](/reference/setparentfortask):
+            updateTask accepts only the task's current parent and returns
+            `400 Bad Request` for any other value.
           example: '12345'
           nullable: true
       x-docs-overrides: *id016
@@ -46896,20 +46930,27 @@ components:
       properties:
         parent:
           description: >-
-            The new parent of the task, or `null` for no parent.
+            The new parent of the task, or JSON `null` to remove the task's
+            current parent. This property is required, including when its value
+            is `null`.
           type: string
+          nullable: true
           example: '987654'
         insert_after:
           description: >-
-            A subtask of the parent to insert the task after, or `null` to
-            insert at the beginning of the list.
+            A subtask of the parent to insert the task after, or JSON `null` to
+            insert at the beginning of the list. Cannot be provided together
+            with `insert_before`, even when either value is `null`.
           type: string
-          example: 'null'
+          nullable: true
+          example: '124816'
         insert_before:
           description: >-
-            A subtask of the parent to insert the task before, or `null` to
-            insert at the end of the list.
+            A subtask of the parent to insert the task before, or JSON `null` to
+            insert at the end of the list. Cannot be provided together with
+            `insert_after`, even when either value is `null`.
           type: string
+          nullable: true
           example: '124816'
       required:
         - parent
@@ -66212,7 +66253,9 @@ paths:
           style: form
           explode: false
       requestBody:
-        description: The enum option object to create.
+        description: >-
+          The enum option object to create. A request body with `data.name` is
+          required.
         content:
           application/json; charset=UTF-8:
             schema:
@@ -67689,6 +67732,21 @@ paths:
         <b>Required scope: </b><code>goals:read</code>
 
         Returns compact goal records.
+
+        Specify one of these contexts:
+
+        - `portfolio`: goals supported by the portfolio.
+        - `project`: goals supported by the project.
+        - `team`: goals associated with the team. You can also specify
+          `time_periods`. `is_workspace_level=true` cannot be combined with
+          `team`.
+        - `workspace`: goals in the workspace. You can also specify
+          `time_periods` and `is_workspace_level`.
+
+        Specify only one of `portfolio` and `project`. When either is
+        specified, the other filters are ignored. When `team` is specified,
+        `workspace` is ignored. A request without any of these contexts returns
+        `400 Bad Request`.
       tags:
         - Goals
       operationId: getGoals
@@ -68032,6 +68090,10 @@ paths:
       summary: Create a goal
       description: |-
         Creates a new goal in a workspace or team.
+
+        You must specify `workspace`, `team` or both. If you specify both, the
+        team must belong to the workspace. A request with neither returns
+        `400 Bad Request`. You must also specify a `time_period`.
 
         Returns the full record of the newly created goal.
       tags:
@@ -70843,9 +70905,21 @@ paths:
       - $ref: '#/components/parameters/offset'
     get:
       summary: Get multiple portfolio memberships
-      description: >-
-        Returns a list of portfolio memberships in compact representation. You must
-        specify `portfolio`, `portfolio` and `user`, or `workspace` and `user`.
+      description: |-
+        Returns a list of portfolio memberships in compact representation.
+
+        Specify one of these combinations:
+
+        - `portfolio`: all memberships of the portfolio.
+        - `portfolio` and `user`: the user's membership in the portfolio, if
+          any.
+        - `workspace` and `user`: the user's portfolio memberships in the
+          workspace.
+
+        When `portfolio` is specified, `workspace` is ignored. A request with
+        only `workspace`, or only `user`, returns `400 Bad Request`. To list a
+        portfolio's memberships, you can also use
+        [Get memberships from a portfolio](/reference/getportfoliomembershipsforportfolio).
       tags:
         - Portfolio memberships
       operationId: getPortfolioMemberships
@@ -74516,22 +74590,20 @@ paths:
 
         Create a new project in a workspace or team.
 
-        Every project is required to be created in a specific workspace or
-        organization, and this cannot be changed once set. Note that you can use
-        the `workspace` parameter regardless of whether or not it is an
-        organization.
+        Specify `workspace`, `team` or both. You can omit `team` when you
+        specify `workspace`, including in organizations. If you specify both,
+        the team must belong to the workspace. You cannot change the project's
+        workspace after creation.
 
-        If the workspace for your project is an organization, you must also
-        supply a `team` to share the project with.
+        Setting `team` assigns the project to that team. Access depends on
+        `privacy_setting` and project memberships.
 
         Returns the full record of the newly created project.
 
         **Deprecation notice:** The `team` parameter and the `private_to_team`
-        value for `privacy_setting` are deprecated. When either is included in
-        the request, the `Asana-Change` response header will indicate an affected
-        deprecation. Clients should switch to using `POST /memberships` with
-        `{ parent: project, member: team }` to share a project with a team after
-        creation.
+        value for `privacy_setting` are deprecated. Clients should switch to using
+        `POST /memberships` with `{ parent: project, member: team }` to share a
+        project with a team after creation.
       tags:
         - Projects
       operationId: createProject
@@ -76284,7 +76356,12 @@ paths:
       description: |-
         <b>Required scope: </b><code>projects:write</code>
 
-        Creates a project shared with the given team.
+        Creates a project in the given team, in the team's workspace or
+        organization.
+
+        Access is controlled separately, by `privacy_setting` and project
+        memberships. To share the project with a team, use `POST /memberships`
+        with `{ parent: project, member: team }`.
 
         Returns the full record of the newly created project.
       tags:
@@ -76931,8 +77008,10 @@ paths:
 
         Creates a project in the workspace.
 
-        If the workspace for your project is an organization, you must also
-        supply a team to share the project with.
+        A `team` is optional, including in organizations. If you provide one, it
+        must belong to the workspace. Access is controlled separately, by
+        `privacy_setting` and project memberships. To share the project with a
+        team, use `POST /memberships` with `{ parent: project, member: team }`.
 
         Returns the full record of the newly created project.
       tags:
@@ -82225,6 +82304,12 @@ paths:
         <b>Required scope: </b><code>stories:read</code>
 
         Returns the full record for a single story.
+
+        This endpoint does not return stories on goals. A request for a goal
+        story returns `404 Not Found`, even when the story appears in the goal's
+        feed. To read a goal story, list the goal's stories with
+        [Get stories from a goal](/reference/getstoriesforgoal) and match the
+        story's `gid`.
       tags:
         - Stories
       operationId: getStory
@@ -84682,7 +84767,12 @@ paths:
         stories to be created. The comment will be authored by the currently
         authenticated user, and timestamped when the server receives the request.
 
-        Returns the full record for the new story added to the goal.
+        Returns the full record for the new story added to the goal, so no
+        further request is needed to read it. The story cannot be retrieved
+        later with [Get a story](/reference/getstory); to read it again, list
+        the goal's stories with
+        [Get stories from a goal](/reference/getstoriesforgoal) and match the
+        story's `gid`.
       tags:
         - Stories
       operationId: createStoryForGoal
@@ -86724,9 +86814,27 @@ paths:
       description: |-
         <b>Required scope: </b><code>tasks:read</code>
 
-        Returns the compact task records for some filtered set of tasks. Use one or more of the parameters provided to filter the tasks returned. You must specify a `project` or `tag` if you do not specify `assignee` and `workspace`.
+        Returns the compact task records for some filtered set of tasks.
 
-        For more complex task retrieval, use [workspaces/{workspace_gid}/tasks/search](/reference/searchtasksforworkspace).
+        Specify exactly one of these filters:
+
+        - `project`: tasks in the project.
+        - `section`: tasks in the section.
+        - `assignee` and `workspace` together: tasks assigned to the user in the
+          workspace.
+
+        These filters cannot be combined. For example, a request with
+        `project`, `assignee` and `workspace` returns `400 Bad Request`. The
+        `completed_since`, `modified_since` and `custom_type` parameters can be
+        added to any of these filters.
+
+        To list the tasks for a tag or a user task list, use
+        [Get tasks from a tag](/reference/gettasksfortag) or
+        [Get tasks from a user task list](/reference/gettasksforusertasklist).
+
+        To combine conditions, such as tasks assigned to a user within a
+        project, use
+        [workspaces/{workspace_gid}/tasks/search](/reference/searchtasksforworkspace).
       tags:
         - Tasks
       operationId: getTasks
@@ -86736,8 +86844,7 @@ paths:
         - name: assignee
           in: query
           description: >-
-            The assignee to filter tasks on. If searching for unassigned tasks, assignee.any
-            = null can be specified.
+            The assignee to filter tasks on.
 
             *Note: If you specify `assignee`, you must also specify the
             `workspace` to filter on.*
@@ -86749,6 +86856,9 @@ paths:
           in: query
           description: >-
             The project to filter tasks on.
+
+            *Note: `project` cannot be combined with `section`, `assignee` or
+            `workspace`.*
           schema:
             type: string
           example: '321654'
@@ -86757,6 +86867,9 @@ paths:
           in: query
           description: >-
             The section to filter tasks on.
+
+            *Note: `section` cannot be combined with `project`, `assignee` or
+            `workspace`.*
           schema:
             type: string
           example: '321654'
@@ -94266,13 +94379,34 @@ paths:
       description: |-
         <b>Required scope: </b><code>time_tracking_entries:read</code>
 
-        Returns time tracking entries for a given task.
+        Returns time tracking entries for a given task. Use `entered_on_start_date`
+        and `entered_on_end_date` to limit the results to a date range.
+
+        To filter a task's entries by attributed project, portfolio or user, use
+        [Get multiple time tracking entries](/reference/gettimetrackingentries)
+        with the `task` parameter.
       tags:
         - Time tracking entries
       operationId: getTimeTrackingEntriesForTask
       parameters:
         - $ref: '#/components/parameters/limit'
         - $ref: '#/components/parameters/offset'
+        - name: entered_on_start_date
+          in: query
+          description: >-
+            Only return entries entered on or after this date.
+          schema:
+            type: string
+            format: date
+          example: '2025-01-01'
+        - name: entered_on_end_date
+          in: query
+          description: >-
+            Only return entries entered on or before this date.
+          schema:
+            type: string
+            format: date
+          example: '2025-12-31'
         - name: opt_fields
           in: query
           description: This endpoint returns a resource which excludes some properties
@@ -95408,8 +95542,23 @@ paths:
       description: |-
         <b>Required scope: </b><code>users:read</code>
 
-        Returns the user records for all users in all workspaces and organizations accessible to the authenticated user. Accepts an optional workspace ID parameter.
-        Results are sorted by user ID.
+        Returns the user records for users accessible to the authenticated
+        user. Results are sorted by user ID.
+
+        Specify `workspace` or `team` to scope the results. If both are
+        specified, `team` takes precedence and the results contain the team's
+        members.
+
+        To paginate with `limit`, you must specify `workspace` or `team`.
+        Otherwise the request returns `400 Bad Request`.
+
+        Without `workspace`, `team` or `limit`, the request returns users from
+        all workspaces and organizations the authenticated user belongs to.
+        When the `cross_workspace_deprecation` change is enabled for the
+        request, for example with the `Asana-Enable` header, and the
+        authenticated user belongs to more than one workspace, this request
+        returns `400 Bad Request` instead. Specify `workspace` or `team` to
+        avoid this.
       tags:
         - Users
       operationId: getUsers

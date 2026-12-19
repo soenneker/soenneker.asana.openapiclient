@@ -27,7 +27,7 @@ namespace Soenneker.Asana.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>A subtask of the parent to insert the task after, or `null` to insert at the beginning of the list.</summary>
+        /// <summary>A subtask of the parent to insert the task after, or JSON `null` to insert at the beginning of the list. Cannot be provided together with `insert_before`, even when either value is `null`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? InsertAfter { get => _explicitNullValueInsertAfter; set { _explicitNullValueInsertAfter = value; AdditionalData?.Remove("insert_after"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("insert_after"); else _explicitNullProperties?.Remove("insert_after"); } }
@@ -37,7 +37,7 @@ namespace Soenneker.Asana.OpenApiClient.Models
         public string InsertAfter { get => _explicitNullValueInsertAfter; set { _explicitNullValueInsertAfter = value; AdditionalData?.Remove("insert_after"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("insert_after"); else _explicitNullProperties?.Remove("insert_after"); } }
         private string _explicitNullValueInsertAfter = default!;
 #endif
-        /// <summary>A subtask of the parent to insert the task before, or `null` to insert at the end of the list.</summary>
+        /// <summary>A subtask of the parent to insert the task before, or JSON `null` to insert at the end of the list. Cannot be provided together with `insert_after`, even when either value is `null`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? InsertBefore { get => _explicitNullValueInsertBefore; set { _explicitNullValueInsertBefore = value; AdditionalData?.Remove("insert_before"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("insert_before"); else _explicitNullProperties?.Remove("insert_before"); } }
@@ -47,7 +47,7 @@ namespace Soenneker.Asana.OpenApiClient.Models
         public string InsertBefore { get => _explicitNullValueInsertBefore; set { _explicitNullValueInsertBefore = value; AdditionalData?.Remove("insert_before"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("insert_before"); else _explicitNullProperties?.Remove("insert_before"); } }
         private string _explicitNullValueInsertBefore = default!;
 #endif
-        /// <summary>The new parent of the task, or `null` for no parent.</summary>
+        /// <summary>The new parent of the task, or JSON `null` to remove the task&apos;s current parent. This property is required, including when its value is `null`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Parent { get => _explicitNullValueParent; set { _explicitNullValueParent = value; AdditionalData?.Remove("parent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parent"); else _explicitNullProperties?.Remove("parent"); } }

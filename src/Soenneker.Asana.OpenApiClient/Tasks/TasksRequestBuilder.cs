@@ -47,7 +47,7 @@ namespace Soenneker.Asana.OpenApiClient.Tasks
         {
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;tasks:read&lt;/code&gt;Returns the compact task records for some filtered set of tasks. Use one or more of the parameters provided to filter the tasks returned. You must specify a `project` or `tag` if you do not specify `assignee` and `workspace`.For more complex task retrieval, use [workspaces/{workspace_gid}/tasks/search](/reference/searchtasksforworkspace).
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;tasks:read&lt;/code&gt;Returns the compact task records for some filtered set of tasks.Specify exactly one of these filters:- `project`: tasks in the project.- `section`: tasks in the section.- `assignee` and `workspace` together: tasks assigned to the user in the  workspace.These filters cannot be combined. For example, a request with`project`, `assignee` and `workspace` returns `400 Bad Request`. The`completed_since`, `modified_since` and `custom_type` parameters can beadded to any of these filters.To list the tasks for a tag or a user task list, use[Get tasks from a tag](/reference/gettasksfortag) or[Get tasks from a user task list](/reference/gettasksforusertasklist).To combine conditions, such as tasks assigned to a user within aproject, use[workspaces/{workspace_gid}/tasks/search](/reference/searchtasksforworkspace).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Asana.OpenApiClient.Models.TaskResponseArray"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -115,7 +115,7 @@ namespace Soenneker.Asana.OpenApiClient.Tasks
             return await RequestAdapter.SendAsync<global::Soenneker.Asana.OpenApiClient.Models.TaskResponseData>(requestInfo, global::Soenneker.Asana.OpenApiClient.Models.TaskResponseData.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;tasks:read&lt;/code&gt;Returns the compact task records for some filtered set of tasks. Use one or more of the parameters provided to filter the tasks returned. You must specify a `project` or `tag` if you do not specify `assignee` and `workspace`.For more complex task retrieval, use [workspaces/{workspace_gid}/tasks/search](/reference/searchtasksforworkspace).
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;tasks:read&lt;/code&gt;Returns the compact task records for some filtered set of tasks.Specify exactly one of these filters:- `project`: tasks in the project.- `section`: tasks in the section.- `assignee` and `workspace` together: tasks assigned to the user in the  workspace.These filters cannot be combined. For example, a request with`project`, `assignee` and `workspace` returns `400 Bad Request`. The`completed_since`, `modified_since` and `custom_type` parameters can beadded to any of these filters.To list the tasks for a tag or a user task list, use[Get tasks from a tag](/reference/gettasksfortag) or[Get tasks from a user task list](/reference/gettasksforusertasklist).To combine conditions, such as tasks assigned to a user within aproject, use[workspaces/{workspace_gid}/tasks/search](/reference/searchtasksforworkspace).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -165,12 +165,12 @@ namespace Soenneker.Asana.OpenApiClient.Tasks
             return new global::Soenneker.Asana.OpenApiClient.Tasks.TasksRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;tasks:read&lt;/code&gt;Returns the compact task records for some filtered set of tasks. Use one or more of the parameters provided to filter the tasks returned. You must specify a `project` or `tag` if you do not specify `assignee` and `workspace`.For more complex task retrieval, use [workspaces/{workspace_gid}/tasks/search](/reference/searchtasksforworkspace).
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;tasks:read&lt;/code&gt;Returns the compact task records for some filtered set of tasks.Specify exactly one of these filters:- `project`: tasks in the project.- `section`: tasks in the section.- `assignee` and `workspace` together: tasks assigned to the user in the  workspace.These filters cannot be combined. For example, a request with`project`, `assignee` and `workspace` returns `400 Bad Request`. The`completed_since`, `modified_since` and `custom_type` parameters can beadded to any of these filters.To list the tasks for a tag or a user task list, use[Get tasks from a tag](/reference/gettasksfortag) or[Get tasks from a user task list](/reference/gettasksforusertasklist).To combine conditions, such as tasks assigned to a user within aproject, use[workspaces/{workspace_gid}/tasks/search](/reference/searchtasksforworkspace).
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TasksRequestBuilderGetQueryParameters 
         {
-            /// <summary>The assignee to filter tasks on. If searching for unassigned tasks, assignee.any = null can be specified.*Note: If you specify `assignee`, you must also specify the `workspace` to filter on.*</summary>
+            /// <summary>The assignee to filter tasks on.*Note: If you specify `assignee`, you must also specify the `workspace` to filter on.*</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("assignee")]
@@ -219,7 +219,7 @@ namespace Soenneker.Asana.OpenApiClient.Tasks
             [QueryParameter("opt_fields")]
             public global::Soenneker.Asana.OpenApiClient.Models.GetTasksOptFieldsParameterItem[] OptFields { get; set; }
 #endif
-            /// <summary>The project to filter tasks on.</summary>
+            /// <summary>The project to filter tasks on.*Note: `project` cannot be combined with `section`, `assignee` or `workspace`.*</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("project")]
@@ -229,7 +229,7 @@ namespace Soenneker.Asana.OpenApiClient.Tasks
             [QueryParameter("project")]
             public string Project { get; set; }
 #endif
-            /// <summary>The section to filter tasks on.</summary>
+            /// <summary>The section to filter tasks on.*Note: `section` cannot be combined with `project`, `assignee` or `workspace`.*</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("section")]

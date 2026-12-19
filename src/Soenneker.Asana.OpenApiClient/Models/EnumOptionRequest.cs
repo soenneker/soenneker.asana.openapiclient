@@ -53,7 +53,7 @@ namespace Soenneker.Asana.OpenApiClient.Models
 #else
         public string Gid { get; private set; }
 #endif
-        /// <summary>An existing enum option within this custom field after which the new enum option should be inserted. Cannot be provided together with before_enum_option.</summary>
+        /// <summary>An existing enum option within this custom field after which the new enum option should be inserted. Cannot be provided together with insert_before.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? InsertAfter { get => _explicitNullValueInsertAfter; set { _explicitNullValueInsertAfter = value; AdditionalData?.Remove("insert_after"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("insert_after"); else _explicitNullProperties?.Remove("insert_after"); } }
@@ -63,7 +63,7 @@ namespace Soenneker.Asana.OpenApiClient.Models
         public string InsertAfter { get => _explicitNullValueInsertAfter; set { _explicitNullValueInsertAfter = value; AdditionalData?.Remove("insert_after"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("insert_after"); else _explicitNullProperties?.Remove("insert_after"); } }
         private string _explicitNullValueInsertAfter = default!;
 #endif
-        /// <summary>An existing enum option within this custom field before which the new enum option should be inserted. Cannot be provided together with after_enum_option.</summary>
+        /// <summary>An existing enum option within this custom field before which the new enum option should be inserted. Cannot be provided together with insert_after.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? InsertBefore { get => _explicitNullValueInsertBefore; set { _explicitNullValueInsertBefore = value; AdditionalData?.Remove("insert_before"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("insert_before"); else _explicitNullProperties?.Remove("insert_before"); } }

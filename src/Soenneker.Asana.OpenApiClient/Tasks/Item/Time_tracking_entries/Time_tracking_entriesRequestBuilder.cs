@@ -22,7 +22,7 @@ namespace Soenneker.Asana.OpenApiClient.Tasks.Item.Time_tracking_entries
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Time_tracking_entriesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/tasks/{taskGid}/time_tracking_entries{?limit*,offset*,opt_fields}", pathParameters)
+        public Time_tracking_entriesRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/tasks/{taskGid}/time_tracking_entries{?entered_on_end_date*,entered_on_start_date*,limit*,offset*,opt_fields}", pathParameters)
         {
         }
         /// <summary>
@@ -30,11 +30,11 @@ namespace Soenneker.Asana.OpenApiClient.Tasks.Item.Time_tracking_entries
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public Time_tracking_entriesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/tasks/{taskGid}/time_tracking_entries{?limit*,offset*,opt_fields}", rawUrl)
+        public Time_tracking_entriesRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/tasks/{taskGid}/time_tracking_entries{?entered_on_end_date*,entered_on_start_date*,limit*,offset*,opt_fields}", rawUrl)
         {
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;time_tracking_entries:read&lt;/code&gt;Returns time tracking entries for a given task.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;time_tracking_entries:read&lt;/code&gt;Returns time tracking entries for a given task. Use `entered_on_start_date`and `entered_on_end_date` to limit the results to a date range.To filter a task&apos;s entries by attributed project, portfolio or user, use[Get multiple time tracking entries](/reference/gettimetrackingentries)with the `task` parameter.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Asana.OpenApiClient.Models.TimeTrackingEntryCompactArray"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -104,7 +104,7 @@ namespace Soenneker.Asana.OpenApiClient.Tasks.Item.Time_tracking_entries
             return await RequestAdapter.SendAsync<global::Soenneker.Asana.OpenApiClient.Models.TimeTrackingEntryBaseData>(requestInfo, global::Soenneker.Asana.OpenApiClient.Models.TimeTrackingEntryBaseData.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;time_tracking_entries:read&lt;/code&gt;Returns time tracking entries for a given task.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;time_tracking_entries:read&lt;/code&gt;Returns time tracking entries for a given task. Use `entered_on_start_date`and `entered_on_end_date` to limit the results to a date range.To filter a task&apos;s entries by attributed project, portfolio or user, use[Get multiple time tracking entries](/reference/gettimetrackingentries)with the `task` parameter.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -154,11 +154,17 @@ namespace Soenneker.Asana.OpenApiClient.Tasks.Item.Time_tracking_entries
             return new global::Soenneker.Asana.OpenApiClient.Tasks.Item.Time_tracking_entries.Time_tracking_entriesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;time_tracking_entries:read&lt;/code&gt;Returns time tracking entries for a given task.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;time_tracking_entries:read&lt;/code&gt;Returns time tracking entries for a given task. Use `entered_on_start_date`and `entered_on_end_date` to limit the results to a date range.To filter a task&apos;s entries by attributed project, portfolio or user, use[Get multiple time tracking entries](/reference/gettimetrackingentries)with the `task` parameter.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Time_tracking_entriesRequestBuilderGetQueryParameters 
         {
+            /// <summary>Only return entries entered on or before this date.</summary>
+            [QueryParameter("entered_on_end_date")]
+            public Date? EnteredOnEndDate { get; set; }
+            /// <summary>Only return entries entered on or after this date.</summary>
+            [QueryParameter("entered_on_start_date")]
+            public Date? EnteredOnStartDate { get; set; }
             /// <summary>Results per page.The number of objects to return per page. The value must be between 1 and 100.</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }

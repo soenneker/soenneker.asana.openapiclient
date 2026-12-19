@@ -291,7 +291,7 @@ namespace Soenneker.Asana.OpenApiClient.Models
         public int? NumLikes { get; private set; }
         /// <summary>[Opt In](/docs/inputoutput-options). The number of subtasks on this task.</summary>
         public int? NumSubtasks { get; private set; }
-        /// <summary>Gid of a task.</summary>
+        /// <summary>Gid of a task. When creating a task, the new task becomes a subtask of this parent. To change or remove an existing task&apos;s parent, use [setParentForTask](/reference/setparentfortask): updateTask accepts only the task&apos;s current parent and returns `400 Bad Request` for any other value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Parent { get => _explicitNullValueParent; set { _explicitNullValueParent = value; AdditionalData?.Remove("parent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parent"); else _explicitNullProperties?.Remove("parent"); } }

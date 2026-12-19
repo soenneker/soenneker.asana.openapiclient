@@ -47,7 +47,7 @@ namespace Soenneker.Asana.OpenApiClient.Goals
         {
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;goals:read&lt;/code&gt;Returns compact goal records.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;goals:read&lt;/code&gt;Returns compact goal records.Specify one of these contexts:- `portfolio`: goals supported by the portfolio.- `project`: goals supported by the project.- `team`: goals associated with the team. You can also specify  `time_periods`. `is_workspace_level=true` cannot be combined with  `team`.- `workspace`: goals in the workspace. You can also specify  `time_periods` and `is_workspace_level`.Specify only one of `portfolio` and `project`. When either isspecified, the other filters are ignored. When `team` is specified,`workspace` is ignored. A request without any of these contexts returns`400 Bad Request`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Asana.OpenApiClient.Models.GoalResponseArray"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -82,7 +82,7 @@ namespace Soenneker.Asana.OpenApiClient.Goals
             return await RequestAdapter.SendAsync<global::Soenneker.Asana.OpenApiClient.Models.GoalResponseArray>(requestInfo, global::Soenneker.Asana.OpenApiClient.Models.GoalResponseArray.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a new goal in a workspace or team.Returns the full record of the newly created goal.
+        /// Creates a new goal in a workspace or team.You must specify `workspace`, `team` or both. If you specify both, theteam must belong to the workspace. A request with neither returns`400 Bad Request`. You must also specify a `time_period`.Returns the full record of the newly created goal.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Asana.OpenApiClient.Models.GoalResponseData"/></returns>
         /// <param name="body">The request body</param>
@@ -119,7 +119,7 @@ namespace Soenneker.Asana.OpenApiClient.Goals
             return await RequestAdapter.SendAsync<global::Soenneker.Asana.OpenApiClient.Models.GoalResponseData>(requestInfo, global::Soenneker.Asana.OpenApiClient.Models.GoalResponseData.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;goals:read&lt;/code&gt;Returns compact goal records.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;goals:read&lt;/code&gt;Returns compact goal records.Specify one of these contexts:- `portfolio`: goals supported by the portfolio.- `project`: goals supported by the project.- `team`: goals associated with the team. You can also specify  `time_periods`. `is_workspace_level=true` cannot be combined with  `team`.- `workspace`: goals in the workspace. You can also specify  `time_periods` and `is_workspace_level`.Specify only one of `portfolio` and `project`. When either isspecified, the other filters are ignored. When `team` is specified,`workspace` is ignored. A request without any of these contexts returns`400 Bad Request`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -138,7 +138,7 @@ namespace Soenneker.Asana.OpenApiClient.Goals
             return requestInfo;
         }
         /// <summary>
-        /// Creates a new goal in a workspace or team.Returns the full record of the newly created goal.
+        /// Creates a new goal in a workspace or team.You must specify `workspace`, `team` or both. If you specify both, theteam must belong to the workspace. A request with neither returns`400 Bad Request`. You must also specify a `time_period`.Returns the full record of the newly created goal.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -169,7 +169,7 @@ namespace Soenneker.Asana.OpenApiClient.Goals
             return new global::Soenneker.Asana.OpenApiClient.Goals.GoalsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;goals:read&lt;/code&gt;Returns compact goal records.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;goals:read&lt;/code&gt;Returns compact goal records.Specify one of these contexts:- `portfolio`: goals supported by the portfolio.- `project`: goals supported by the project.- `team`: goals associated with the team. You can also specify  `time_periods`. `is_workspace_level=true` cannot be combined with  `team`.- `workspace`: goals in the workspace. You can also specify  `time_periods` and `is_workspace_level`.Specify only one of `portfolio` and `project`. When either isspecified, the other filters are ignored. When `team` is specified,`workspace` is ignored. A request without any of these contexts returns`400 Bad Request`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class GoalsRequestBuilderGetQueryParameters 
@@ -262,7 +262,7 @@ namespace Soenneker.Asana.OpenApiClient.Goals
 #endif
         }
         /// <summary>
-        /// Creates a new goal in a workspace or team.Returns the full record of the newly created goal.
+        /// Creates a new goal in a workspace or team.You must specify `workspace`, `team` or both. If you specify both, theteam must belong to the workspace. A request with neither returns`400 Bad Request`. You must also specify a `time_period`.Returns the full record of the newly created goal.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class GoalsRequestBuilderPostQueryParameters 

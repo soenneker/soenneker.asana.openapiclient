@@ -40,7 +40,7 @@ namespace Soenneker.Asana.OpenApiClient.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>*Conditional*. Only relevant for `progress_source` of type `external`. This boolean indicates whether the requester has the ability to update the current value of this metric. This returns `true` if the external metric was created by the requester, `false` otherwise.</summary>
         public bool? CanManage { get; private set; }
-        /// <summary>ISO 4217 currency code to format this custom field. This will be null if the `unit` is not `currency`.</summary>
+        /// <summary>*Conditional*. ISO 4217 currency code to format this goal metric. Required when `unit` is `currency`. This will be null if the `unit` is not `currency`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CurrencyCode { get => _explicitNullValueCurrencyCode; set { _explicitNullValueCurrencyCode = value; AdditionalData?.Remove("currency_code"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("currency_code"); else _explicitNullProperties?.Remove("currency_code"); } }
@@ -58,7 +58,7 @@ namespace Soenneker.Asana.OpenApiClient.Models
 #else
         public string CurrentDisplayValue { get; private set; }
 #endif
-        /// <summary>This number is the current value of a goal metric of type number.</summary>
+        /// <summary>*Conditional*. This number is the current value of a goal metric of type number. When setting a metric, it must be omitted unless `progress_source` is `manual` (the default) or `external`.</summary>
         public double? CurrentNumberValue { get => _explicitNullValueCurrentNumberValue; set { _explicitNullValueCurrentNumberValue = value; AdditionalData?.Remove("current_number_value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("current_number_value"); else _explicitNullProperties?.Remove("current_number_value"); } }
         private double? _explicitNullValueCurrentNumberValue = default!;
         /// <summary>Globally unique identifier of the resource, as a string.</summary>
@@ -69,13 +69,13 @@ namespace Soenneker.Asana.OpenApiClient.Models
 #else
         public string Gid { get; private set; }
 #endif
-        /// <summary>This number is the start value of a goal metric of type number.</summary>
+        /// <summary>*Conditional*. This number is the start value of a goal metric of type number. Required when setting a metric whose `progress_source` is `manual` (the default) or `external`, and must be omitted for other progress sources.</summary>
         public double? InitialNumberValue { get => _explicitNullValueInitialNumberValue; set { _explicitNullValueInitialNumberValue = value; AdditionalData?.Remove("initial_number_value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("initial_number_value"); else _explicitNullProperties?.Remove("initial_number_value"); } }
         private double? _explicitNullValueInitialNumberValue = default!;
         /// <summary>*Conditional*. Only relevant if `metric.progress_source` is one of `subgoal_progress`, `project_task_completion`, `project_milestone_completion`, or `task_completion`. If true, we use the supporting object&apos;s custom weight to calculate the goal&apos;s progress. If false, we treat all supporting objects as equally weighted</summary>
         public bool? IsCustomWeight { get => _explicitNullValueIsCustomWeight; set { _explicitNullValueIsCustomWeight = value; AdditionalData?.Remove("is_custom_weight"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_custom_weight"); else _explicitNullProperties?.Remove("is_custom_weight"); } }
         private bool? _explicitNullValueIsCustomWeight = default!;
-        /// <summary>*Conditional*. Only relevant for goal metrics of type `Number`. This field dictates the number of places after the decimal to round to, i.e. 0 is integer values, 1 rounds to the nearest tenth, and so on. Must be between 0 and 6, inclusive.For percentage format, this may be unintuitive, as a value of 0.25 has a precision of 0, while a value of 0.251 has a precision of 1. This is due to 0.25 being displayed as 25%.</summary>
+        /// <summary>The number of places after the decimal to round to, i.e. 0 is integer values, 1 rounds to the nearest tenth, and so on. Must be between 0 and 6, inclusive.For percentage format, this may be unintuitive, as a value of 0.25 has a precision of 0, while a value of 0.251 has a precision of 1. This is due to 0.25 being displayed as 25%.</summary>
         public int? Precision { get => _explicitNullValuePrecision; set { _explicitNullValuePrecision = value; AdditionalData?.Remove("precision"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("precision"); else _explicitNullProperties?.Remove("precision"); } }
         private int? _explicitNullValuePrecision = default!;
         /// <summary>This field defines how the progress value of a goal metric is being calculated. A goal&apos;s progress can be provided manually by the user, calculated automatically from contributing subgoals, projects, or tasks, or managed by an integration with an external data source, such as Salesforce.</summary>
@@ -91,7 +91,7 @@ namespace Soenneker.Asana.OpenApiClient.Models
 #else
         public string ResourceType { get; private set; }
 #endif
-        /// <summary>This number is the end value of a goal metric of type number. This number cannot equal `initial_number_value`.</summary>
+        /// <summary>*Conditional*. This number is the end value of a goal metric of type number. This number cannot equal `initial_number_value`. Required when setting a metric whose `progress_source` is `manual` (the default) or `external`, and must be omitted for other progress sources.</summary>
         public double? TargetNumberValue { get => _explicitNullValueTargetNumberValue; set { _explicitNullValueTargetNumberValue = value; AdditionalData?.Remove("target_number_value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target_number_value"); else _explicitNullProperties?.Remove("target_number_value"); } }
         private double? _explicitNullValueTargetNumberValue = default!;
         /// <summary>A supported unit of measure for the goal metric, or none.</summary>

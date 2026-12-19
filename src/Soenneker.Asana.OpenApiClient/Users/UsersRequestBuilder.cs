@@ -47,7 +47,7 @@ namespace Soenneker.Asana.OpenApiClient.Users
         {
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;users:read&lt;/code&gt;Returns the user records for all users in all workspaces and organizations accessible to the authenticated user. Accepts an optional workspace ID parameter.Results are sorted by user ID.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;users:read&lt;/code&gt;Returns the user records for users accessible to the authenticateduser. Results are sorted by user ID.Specify `workspace` or `team` to scope the results. If both arespecified, `team` takes precedence and the results contain the team&apos;smembers.To paginate with `limit`, you must specify `workspace` or `team`.Otherwise the request returns `400 Bad Request`.Without `workspace`, `team` or `limit`, the request returns users fromall workspaces and organizations the authenticated user belongs to.When the `cross_workspace_deprecation` change is enabled for therequest, for example with the `Asana-Enable` header, and theauthenticated user belongs to more than one workspace, this requestreturns `400 Bad Request` instead. Specify `workspace` or `team` toavoid this.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Asana.OpenApiClient.Models.UserResponseArray"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -80,7 +80,7 @@ namespace Soenneker.Asana.OpenApiClient.Users
             return await RequestAdapter.SendAsync<global::Soenneker.Asana.OpenApiClient.Models.UserResponseArray>(requestInfo, global::Soenneker.Asana.OpenApiClient.Models.UserResponseArray.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;users:read&lt;/code&gt;Returns the user records for all users in all workspaces and organizations accessible to the authenticated user. Accepts an optional workspace ID parameter.Results are sorted by user ID.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;users:read&lt;/code&gt;Returns the user records for users accessible to the authenticateduser. Results are sorted by user ID.Specify `workspace` or `team` to scope the results. If both arespecified, `team` takes precedence and the results contain the team&apos;smembers.To paginate with `limit`, you must specify `workspace` or `team`.Otherwise the request returns `400 Bad Request`.Without `workspace`, `team` or `limit`, the request returns users fromall workspaces and organizations the authenticated user belongs to.When the `cross_workspace_deprecation` change is enabled for therequest, for example with the `Asana-Enable` header, and theauthenticated user belongs to more than one workspace, this requestreturns `400 Bad Request` instead. Specify `workspace` or `team` toavoid this.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -108,7 +108,7 @@ namespace Soenneker.Asana.OpenApiClient.Users
             return new global::Soenneker.Asana.OpenApiClient.Users.UsersRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;users:read&lt;/code&gt;Returns the user records for all users in all workspaces and organizations accessible to the authenticated user. Accepts an optional workspace ID parameter.Results are sorted by user ID.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;users:read&lt;/code&gt;Returns the user records for users accessible to the authenticateduser. Results are sorted by user ID.Specify `workspace` or `team` to scope the results. If both arespecified, `team` takes precedence and the results contain the team&apos;smembers.To paginate with `limit`, you must specify `workspace` or `team`.Otherwise the request returns `400 Bad Request`.Without `workspace`, `team` or `limit`, the request returns users fromall workspaces and organizations the authenticated user belongs to.When the `cross_workspace_deprecation` change is enabled for therequest, for example with the `Asana-Enable` header, and theauthenticated user belongs to more than one workspace, this requestreturns `400 Bad Request` instead. Specify `workspace` or `team` toavoid this.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class UsersRequestBuilderGetQueryParameters 

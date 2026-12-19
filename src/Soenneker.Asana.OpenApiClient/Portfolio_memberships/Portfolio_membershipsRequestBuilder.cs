@@ -47,7 +47,7 @@ namespace Soenneker.Asana.OpenApiClient.Portfolio_memberships
         {
         }
         /// <summary>
-        /// Returns a list of portfolio memberships in compact representation. You must specify `portfolio`, `portfolio` and `user`, or `workspace` and `user`.
+        /// Returns a list of portfolio memberships in compact representation.Specify one of these combinations:- `portfolio`: all memberships of the portfolio.- `portfolio` and `user`: the user&apos;s membership in the portfolio, if  any.- `workspace` and `user`: the user&apos;s portfolio memberships in the  workspace.When `portfolio` is specified, `workspace` is ignored. A request withonly `workspace`, or only `user`, returns `400 Bad Request`. To list aportfolio&apos;s memberships, you can also use[Get memberships from a portfolio](/reference/getportfoliomembershipsforportfolio).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Asana.OpenApiClient.Models.DeprecatedPortfolioMembershipResponseArray"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -80,7 +80,7 @@ namespace Soenneker.Asana.OpenApiClient.Portfolio_memberships
             return await RequestAdapter.SendAsync<global::Soenneker.Asana.OpenApiClient.Models.DeprecatedPortfolioMembershipResponseArray>(requestInfo, global::Soenneker.Asana.OpenApiClient.Models.DeprecatedPortfolioMembershipResponseArray.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a list of portfolio memberships in compact representation. You must specify `portfolio`, `portfolio` and `user`, or `workspace` and `user`.
+        /// Returns a list of portfolio memberships in compact representation.Specify one of these combinations:- `portfolio`: all memberships of the portfolio.- `portfolio` and `user`: the user&apos;s membership in the portfolio, if  any.- `workspace` and `user`: the user&apos;s portfolio memberships in the  workspace.When `portfolio` is specified, `workspace` is ignored. A request withonly `workspace`, or only `user`, returns `400 Bad Request`. To list aportfolio&apos;s memberships, you can also use[Get memberships from a portfolio](/reference/getportfoliomembershipsforportfolio).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -108,7 +108,7 @@ namespace Soenneker.Asana.OpenApiClient.Portfolio_memberships
             return new global::Soenneker.Asana.OpenApiClient.Portfolio_memberships.Portfolio_membershipsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns a list of portfolio memberships in compact representation. You must specify `portfolio`, `portfolio` and `user`, or `workspace` and `user`.
+        /// Returns a list of portfolio memberships in compact representation.Specify one of these combinations:- `portfolio`: all memberships of the portfolio.- `portfolio` and `user`: the user&apos;s membership in the portfolio, if  any.- `workspace` and `user`: the user&apos;s portfolio memberships in the  workspace.When `portfolio` is specified, `workspace` is ignored. A request withonly `workspace`, or only `user`, returns `400 Bad Request`. To list aportfolio&apos;s memberships, you can also use[Get memberships from a portfolio](/reference/getportfoliomembershipsforportfolio).
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Portfolio_membershipsRequestBuilderGetQueryParameters 

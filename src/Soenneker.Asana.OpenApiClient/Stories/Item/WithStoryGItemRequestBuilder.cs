@@ -67,7 +67,7 @@ namespace Soenneker.Asana.OpenApiClient.Stories.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Asana.OpenApiClient.Models.EmptyResponseData>(requestInfo, global::Soenneker.Asana.OpenApiClient.Models.EmptyResponseData.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;stories:read&lt;/code&gt;Returns the full record for a single story.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;stories:read&lt;/code&gt;Returns the full record for a single story.This endpoint does not return stories on goals. A request for a goalstory returns `404 Not Found`, even when the story appears in the goal&apos;sfeed. To read a goal story, list the goal&apos;s stories with[Get stories from a goal](/reference/getstoriesforgoal) and match thestory&apos;s `gid`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Asana.OpenApiClient.Models.StoryResponseData"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -154,7 +154,7 @@ namespace Soenneker.Asana.OpenApiClient.Stories.Item
             return requestInfo;
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;stories:read&lt;/code&gt;Returns the full record for a single story.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;stories:read&lt;/code&gt;Returns the full record for a single story.This endpoint does not return stories on goals. A request for a goalstory returns `404 Not Found`, even when the story appears in the goal&apos;sfeed. To read a goal story, list the goal&apos;s stories with[Get stories from a goal](/reference/getstoriesforgoal) and match thestory&apos;s `gid`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -204,7 +204,7 @@ namespace Soenneker.Asana.OpenApiClient.Stories.Item
             return new global::Soenneker.Asana.OpenApiClient.Stories.Item.WithStoryGItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;stories:read&lt;/code&gt;Returns the full record for a single story.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;stories:read&lt;/code&gt;Returns the full record for a single story.This endpoint does not return stories on goals. A request for a goalstory returns `404 Not Found`, even when the story appears in the goal&apos;sfeed. To read a goal story, list the goal&apos;s stories with[Get stories from a goal](/reference/getstoriesforgoal) and match thestory&apos;s `gid`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithStoryGItemRequestBuilderGetQueryParameters 

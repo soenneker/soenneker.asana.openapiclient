@@ -67,7 +67,7 @@ namespace Soenneker.Asana.OpenApiClient.Teams.Item.Projects
             return await RequestAdapter.SendAsync<global::Soenneker.Asana.OpenApiClient.Models.ProjectResponseArray>(requestInfo, global::Soenneker.Asana.OpenApiClient.Models.ProjectResponseArray.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;projects:write&lt;/code&gt;Creates a project shared with the given team.Returns the full record of the newly created project.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;projects:write&lt;/code&gt;Creates a project in the given team, in the team&apos;s workspace ororganization.Access is controlled separately, by `privacy_setting` and projectmemberships. To share the project with a team, use `POST /memberships`with `{ parent: project, member: team }`.Returns the full record of the newly created project.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Asana.OpenApiClient.Models.ProjectResponseData"/></returns>
         /// <param name="body">The request body</param>
@@ -121,7 +121,7 @@ namespace Soenneker.Asana.OpenApiClient.Teams.Item.Projects
             return requestInfo;
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;projects:write&lt;/code&gt;Creates a project shared with the given team.Returns the full record of the newly created project.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;projects:write&lt;/code&gt;Creates a project in the given team, in the team&apos;s workspace ororganization.Access is controlled separately, by `privacy_setting` and projectmemberships. To share the project with a team, use `POST /memberships`with `{ parent: project, member: team }`.Returns the full record of the newly created project.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -185,7 +185,7 @@ namespace Soenneker.Asana.OpenApiClient.Teams.Item.Projects
 #endif
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;projects:write&lt;/code&gt;Creates a project shared with the given team.Returns the full record of the newly created project.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;projects:write&lt;/code&gt;Creates a project in the given team, in the team&apos;s workspace ororganization.Access is controlled separately, by `privacy_setting` and projectmemberships. To share the project with a team, use `POST /memberships`with `{ parent: project, member: team }`.Returns the full record of the newly created project.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ProjectsRequestBuilderPostQueryParameters 

@@ -67,7 +67,7 @@ namespace Soenneker.Asana.OpenApiClient.Goals.Item.Stories
             return await RequestAdapter.SendAsync<global::Soenneker.Asana.OpenApiClient.Models.StoryResponseArray>(requestInfo, global::Soenneker.Asana.OpenApiClient.Models.StoryResponseArray.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;stories:write&lt;/code&gt;Adds a story to a goal. This endpoint currently only allows for commentstories to be created. The comment will be authored by the currentlyauthenticated user, and timestamped when the server receives the request.Returns the full record for the new story added to the goal.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;stories:write&lt;/code&gt;Adds a story to a goal. This endpoint currently only allows for commentstories to be created. The comment will be authored by the currentlyauthenticated user, and timestamped when the server receives the request.Returns the full record for the new story added to the goal, so nofurther request is needed to read it. The story cannot be retrievedlater with [Get a story](/reference/getstory); to read it again, listthe goal&apos;s stories with[Get stories from a goal](/reference/getstoriesforgoal) and match thestory&apos;s `gid`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Asana.OpenApiClient.Models.StoryResponseData"/></returns>
         /// <param name="body">The request body</param>
@@ -121,7 +121,7 @@ namespace Soenneker.Asana.OpenApiClient.Goals.Item.Stories
             return requestInfo;
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;stories:write&lt;/code&gt;Adds a story to a goal. This endpoint currently only allows for commentstories to be created. The comment will be authored by the currentlyauthenticated user, and timestamped when the server receives the request.Returns the full record for the new story added to the goal.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;stories:write&lt;/code&gt;Adds a story to a goal. This endpoint currently only allows for commentstories to be created. The comment will be authored by the currentlyauthenticated user, and timestamped when the server receives the request.Returns the full record for the new story added to the goal, so nofurther request is needed to read it. The story cannot be retrievedlater with [Get a story](/reference/getstory); to read it again, listthe goal&apos;s stories with[Get stories from a goal](/reference/getstoriesforgoal) and match thestory&apos;s `gid`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -191,7 +191,7 @@ namespace Soenneker.Asana.OpenApiClient.Goals.Item.Stories
             public bool? SortAscending { get; set; }
         }
         /// <summary>
-        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;stories:write&lt;/code&gt;Adds a story to a goal. This endpoint currently only allows for commentstories to be created. The comment will be authored by the currentlyauthenticated user, and timestamped when the server receives the request.Returns the full record for the new story added to the goal.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;stories:write&lt;/code&gt;Adds a story to a goal. This endpoint currently only allows for commentstories to be created. The comment will be authored by the currentlyauthenticated user, and timestamped when the server receives the request.Returns the full record for the new story added to the goal, so nofurther request is needed to read it. The story cannot be retrievedlater with [Get a story](/reference/getstory); to read it again, listthe goal&apos;s stories with[Get stories from a goal](/reference/getstoriesforgoal) and match thestory&apos;s `gid`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class StoriesRequestBuilderPostQueryParameters 

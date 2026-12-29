@@ -18420,11 +18420,13 @@
               "permissions.import_data",
               "permissions.manage_roles",
               "permissions.proactive_ai",
+              "permissions.project_deletion_policy",
               "permissions.share_goal_with_domain",
               "permissions.share_portfolios_with_org",
               "permissions.share_teams_with_org",
               "permissions.standard_ai",
               "permissions.task_deletion_policy",
+              "permissions.team_deletion_policy",
               "permissions.upload_attachments",
               "permissions.view_public_teams",
               "permissions.view_shared_with_org_portfolios",
@@ -18504,11 +18506,13 @@
               "permissions.import_data",
               "permissions.manage_roles",
               "permissions.proactive_ai",
+              "permissions.project_deletion_policy",
               "permissions.share_goal_with_domain",
               "permissions.share_portfolios_with_org",
               "permissions.share_teams_with_org",
               "permissions.standard_ai",
               "permissions.task_deletion_policy",
+              "permissions.team_deletion_policy",
               "permissions.upload_attachments",
               "permissions.view_public_teams",
               "permissions.view_shared_with_org_portfolios",
@@ -18616,11 +18620,13 @@
               "permissions.import_data",
               "permissions.manage_roles",
               "permissions.proactive_ai",
+              "permissions.project_deletion_policy",
               "permissions.share_goal_with_domain",
               "permissions.share_portfolios_with_org",
               "permissions.share_teams_with_org",
               "permissions.standard_ai",
               "permissions.task_deletion_policy",
+              "permissions.team_deletion_policy",
               "permissions.upload_attachments",
               "permissions.view_public_teams",
               "permissions.view_shared_with_org_portfolios",
@@ -18699,11 +18705,13 @@
               "permissions.import_data",
               "permissions.manage_roles",
               "permissions.proactive_ai",
+              "permissions.project_deletion_policy",
               "permissions.share_goal_with_domain",
               "permissions.share_portfolios_with_org",
               "permissions.share_teams_with_org",
               "permissions.standard_ai",
               "permissions.task_deletion_policy",
+              "permissions.team_deletion_policy",
               "permissions.upload_attachments",
               "permissions.view_public_teams",
               "permissions.view_shared_with_org_portfolios",
@@ -52938,6 +52946,9 @@
             "description": "Controls whether users with this role can create projects",
             "example": true
           },
+          "project_deletion_policy": {
+            "$ref": "#/components/schemas/RbacRoleResponsePermissionsProjectDeletionPolicy"
+          },
           "create_read_only_link": {
             "type": "boolean",
             "description": "Controls whether users with this role can create read-only links",
@@ -52952,6 +52963,9 @@
             "type": "boolean",
             "description": "Controls whether users with this role can view public teams",
             "example": true
+          },
+          "team_deletion_policy": {
+            "$ref": "#/components/schemas/RbacRoleResponsePermissionsTeamDeletionPolicy"
           },
           "view_shared_with_org_projects": {
             "type": "boolean",
@@ -53104,6 +53118,9 @@
             "description": "Controls whether users with this role can create projects",
             "example": true
           },
+          "project_deletion_policy": {
+            "$ref": "#/components/schemas/RbacRoleRequestPermissionsProjectDeletionPolicy"
+          },
           "create_read_only_link": {
             "type": "boolean",
             "description": "Controls whether users with this role can create read-only links",
@@ -53118,6 +53135,9 @@
             "type": "boolean",
             "description": "Controls whether users with this role can view public teams",
             "example": true
+          },
+          "team_deletion_policy": {
+            "$ref": "#/components/schemas/RbacRoleRequestPermissionsTeamDeletionPolicy"
           },
           "view_shared_with_org_projects": {
             "type": "boolean",
@@ -53241,6 +53261,9 @@
             "description": "Controls whether users with this role can create projects",
             "example": true
           },
+          "project_deletion_policy": {
+            "$ref": "#/components/schemas/RbacRoleUpdateRequestPermissionsProjectDeletionPolicy"
+          },
           "create_read_only_link": {
             "type": "boolean",
             "description": "Controls whether users with this role can create read-only links",
@@ -53255,6 +53278,9 @@
             "type": "boolean",
             "description": "Controls whether users with this role can view public teams",
             "example": true
+          },
+          "team_deletion_policy": {
+            "$ref": "#/components/schemas/RbacRoleUpdateRequestPermissionsTeamDeletionPolicy"
           },
           "view_shared_with_org_projects": {
             "type": "boolean",
@@ -80231,6 +80257,62 @@
           ]
         }
       },
+      "RbacRoleResponsePermissionsProjectDeletionPolicy": {
+        "enum": [
+          "all",
+          "owned",
+          "none"
+        ],
+        "type": "string",
+        "description": "Determines what projects users with this role are allowed to delete",
+        "example": "all",
+        "x-ms-enum": {
+          "name": "RbacRoleResponsePermissionsProjectDeletionPolicy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "all",
+              "name": "All"
+            },
+            {
+              "value": "owned",
+              "name": "Owned"
+            },
+            {
+              "value": "none",
+              "name": "None"
+            }
+          ]
+        }
+      },
+      "RbacRoleResponsePermissionsTeamDeletionPolicy": {
+        "enum": [
+          "all",
+          "owned",
+          "none"
+        ],
+        "type": "string",
+        "description": "Determines what teams users with this role are allowed to delete",
+        "example": "all",
+        "x-ms-enum": {
+          "name": "RbacRoleResponsePermissionsTeamDeletionPolicy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "all",
+              "name": "All"
+            },
+            {
+              "value": "owned",
+              "name": "Owned"
+            },
+            {
+              "value": "none",
+              "name": "None"
+            }
+          ]
+        }
+      },
       "RbacRoleRequestPermissionsTaskDeletionPolicy": {
         "enum": [
           "all",
@@ -80282,6 +80364,62 @@
           ]
         }
       },
+      "RbacRoleRequestPermissionsProjectDeletionPolicy": {
+        "enum": [
+          "all",
+          "owned",
+          "none"
+        ],
+        "type": "string",
+        "description": "Determines what projects users with this role are allowed to delete",
+        "example": "all",
+        "x-ms-enum": {
+          "name": "RbacRoleRequestPermissionsProjectDeletionPolicy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "all",
+              "name": "All"
+            },
+            {
+              "value": "owned",
+              "name": "Owned"
+            },
+            {
+              "value": "none",
+              "name": "None"
+            }
+          ]
+        }
+      },
+      "RbacRoleRequestPermissionsTeamDeletionPolicy": {
+        "enum": [
+          "all",
+          "owned",
+          "none"
+        ],
+        "type": "string",
+        "description": "Determines what teams users with this role are allowed to delete",
+        "example": "all",
+        "x-ms-enum": {
+          "name": "RbacRoleRequestPermissionsTeamDeletionPolicy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "all",
+              "name": "All"
+            },
+            {
+              "value": "owned",
+              "name": "Owned"
+            },
+            {
+              "value": "none",
+              "name": "None"
+            }
+          ]
+        }
+      },
       "RbacRoleUpdateRequestPermissionsTaskDeletionPolicy": {
         "enum": [
           "all",
@@ -80325,6 +80463,62 @@
             {
               "value": "all",
               "name": "All"
+            },
+            {
+              "value": "none",
+              "name": "None"
+            }
+          ]
+        }
+      },
+      "RbacRoleUpdateRequestPermissionsProjectDeletionPolicy": {
+        "enum": [
+          "all",
+          "owned",
+          "none"
+        ],
+        "type": "string",
+        "description": "Determines what projects users with this role are allowed to delete",
+        "example": "all",
+        "x-ms-enum": {
+          "name": "RbacRoleUpdateRequestPermissionsProjectDeletionPolicy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "all",
+              "name": "All"
+            },
+            {
+              "value": "owned",
+              "name": "Owned"
+            },
+            {
+              "value": "none",
+              "name": "None"
+            }
+          ]
+        }
+      },
+      "RbacRoleUpdateRequestPermissionsTeamDeletionPolicy": {
+        "enum": [
+          "all",
+          "owned",
+          "none"
+        ],
+        "type": "string",
+        "description": "Determines what teams users with this role are allowed to delete",
+        "example": "all",
+        "x-ms-enum": {
+          "name": "RbacRoleUpdateRequestPermissionsTeamDeletionPolicy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "all",
+              "name": "All"
+            },
+            {
+              "value": "owned",
+              "name": "Owned"
             },
             {
               "value": "none",
@@ -119789,11 +119983,13 @@
           "permissions.import_data",
           "permissions.manage_roles",
           "permissions.proactive_ai",
+          "permissions.project_deletion_policy",
           "permissions.share_goal_with_domain",
           "permissions.share_portfolios_with_org",
           "permissions.share_teams_with_org",
           "permissions.standard_ai",
           "permissions.task_deletion_policy",
+          "permissions.team_deletion_policy",
           "permissions.upload_attachments",
           "permissions.view_public_teams",
           "permissions.view_shared_with_org_portfolios",
@@ -119913,6 +120109,10 @@
               "name": "PermissionsProactiveAi"
             },
             {
+              "value": "permissions.project_deletion_policy",
+              "name": "PermissionsProjectDeletionPolicy"
+            },
+            {
               "value": "permissions.share_goal_with_domain",
               "name": "PermissionsShareGoalWithDomain"
             },
@@ -119931,6 +120131,10 @@
             {
               "value": "permissions.task_deletion_policy",
               "name": "PermissionsTaskDeletionPolicy"
+            },
+            {
+              "value": "permissions.team_deletion_policy",
+              "name": "PermissionsTeamDeletionPolicy"
             },
             {
               "value": "permissions.upload_attachments",
@@ -119993,11 +120197,13 @@
           "permissions.import_data",
           "permissions.manage_roles",
           "permissions.proactive_ai",
+          "permissions.project_deletion_policy",
           "permissions.share_goal_with_domain",
           "permissions.share_portfolios_with_org",
           "permissions.share_teams_with_org",
           "permissions.standard_ai",
           "permissions.task_deletion_policy",
+          "permissions.team_deletion_policy",
           "permissions.upload_attachments",
           "permissions.view_public_teams",
           "permissions.view_shared_with_org_portfolios",
@@ -120108,6 +120314,10 @@
               "name": "PermissionsProactiveAi"
             },
             {
+              "value": "permissions.project_deletion_policy",
+              "name": "PermissionsProjectDeletionPolicy"
+            },
+            {
               "value": "permissions.share_goal_with_domain",
               "name": "PermissionsShareGoalWithDomain"
             },
@@ -120126,6 +120336,10 @@
             {
               "value": "permissions.task_deletion_policy",
               "name": "PermissionsTaskDeletionPolicy"
+            },
+            {
+              "value": "permissions.team_deletion_policy",
+              "name": "PermissionsTeamDeletionPolicy"
             },
             {
               "value": "permissions.upload_attachments",
@@ -120184,11 +120398,13 @@
           "permissions.import_data",
           "permissions.manage_roles",
           "permissions.proactive_ai",
+          "permissions.project_deletion_policy",
           "permissions.share_goal_with_domain",
           "permissions.share_portfolios_with_org",
           "permissions.share_teams_with_org",
           "permissions.standard_ai",
           "permissions.task_deletion_policy",
+          "permissions.team_deletion_policy",
           "permissions.upload_attachments",
           "permissions.view_public_teams",
           "permissions.view_shared_with_org_portfolios",
@@ -120299,6 +120515,10 @@
               "name": "PermissionsProactiveAi"
             },
             {
+              "value": "permissions.project_deletion_policy",
+              "name": "PermissionsProjectDeletionPolicy"
+            },
+            {
               "value": "permissions.share_goal_with_domain",
               "name": "PermissionsShareGoalWithDomain"
             },
@@ -120317,6 +120537,10 @@
             {
               "value": "permissions.task_deletion_policy",
               "name": "PermissionsTaskDeletionPolicy"
+            },
+            {
+              "value": "permissions.team_deletion_policy",
+              "name": "PermissionsTeamDeletionPolicy"
             },
             {
               "value": "permissions.upload_attachments",
@@ -120375,11 +120599,13 @@
           "permissions.import_data",
           "permissions.manage_roles",
           "permissions.proactive_ai",
+          "permissions.project_deletion_policy",
           "permissions.share_goal_with_domain",
           "permissions.share_portfolios_with_org",
           "permissions.share_teams_with_org",
           "permissions.standard_ai",
           "permissions.task_deletion_policy",
+          "permissions.team_deletion_policy",
           "permissions.upload_attachments",
           "permissions.view_public_teams",
           "permissions.view_shared_with_org_portfolios",
@@ -120490,6 +120716,10 @@
               "name": "PermissionsProactiveAi"
             },
             {
+              "value": "permissions.project_deletion_policy",
+              "name": "PermissionsProjectDeletionPolicy"
+            },
+            {
               "value": "permissions.share_goal_with_domain",
               "name": "PermissionsShareGoalWithDomain"
             },
@@ -120508,6 +120738,10 @@
             {
               "value": "permissions.task_deletion_policy",
               "name": "PermissionsTaskDeletionPolicy"
+            },
+            {
+              "value": "permissions.team_deletion_policy",
+              "name": "PermissionsTeamDeletionPolicy"
             },
             {
               "value": "permissions.upload_attachments",
@@ -158855,6 +159089,9 @@
           "description": "Controls whether users with this role can create projects",
           "example": true
         },
+        "project_deletion_policy": {
+          "$ref": "#/components/schemas/RbacRoleBasePermissionsProjectDeletionPolicy"
+        },
         "create_read_only_link": {
           "type": "boolean",
           "description": "Controls whether users with this role can create read-only links",
@@ -158869,6 +159106,9 @@
           "type": "boolean",
           "description": "Controls whether users with this role can view public teams",
           "example": true
+        },
+        "team_deletion_policy": {
+          "$ref": "#/components/schemas/RbacRoleBasePermissionsTeamDeletionPolicy"
         },
         "view_shared_with_org_projects": {
           "type": "boolean",
@@ -167865,6 +168105,62 @@
           {
             "value": "all",
             "name": "All"
+          },
+          {
+            "value": "none",
+            "name": "None"
+          }
+        ]
+      }
+    },
+    "RbacRoleBasePermissionsProjectDeletionPolicy": {
+      "enum": [
+        "all",
+        "owned",
+        "none"
+      ],
+      "type": "string",
+      "description": "Determines what projects users with this role are allowed to delete",
+      "example": "all",
+      "x-ms-enum": {
+        "name": "RbacRoleBasePermissionsProjectDeletionPolicy",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "all",
+            "name": "All"
+          },
+          {
+            "value": "owned",
+            "name": "Owned"
+          },
+          {
+            "value": "none",
+            "name": "None"
+          }
+        ]
+      }
+    },
+    "RbacRoleBasePermissionsTeamDeletionPolicy": {
+      "enum": [
+        "all",
+        "owned",
+        "none"
+      ],
+      "type": "string",
+      "description": "Determines what teams users with this role are allowed to delete",
+      "example": "all",
+      "x-ms-enum": {
+        "name": "RbacRoleBasePermissionsTeamDeletionPolicy",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "all",
+            "name": "All"
+          },
+          {
+            "value": "owned",
+            "name": "Owned"
           },
           {
             "value": "none",

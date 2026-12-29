@@ -52,6 +52,8 @@ namespace Soenneker.Asana.OpenApiClient.Models
             else if (parseNode.GetChildNode("manage_roles") is { } nullNodeManageRoles && nullNodeManageRoles.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManageRoles = null;
             if (parseNode.GetChildNode("proactive_ai") is null) { _explicitNullValueProactiveAi = default!; _explicitNullProperties?.Remove("proactive_ai"); }
             else if (parseNode.GetChildNode("proactive_ai") is { } nullNodeProactiveAi && nullNodeProactiveAi.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProactiveAi = null;
+            if (parseNode.GetChildNode("project_deletion_policy") is null) { _explicitNullValueProjectDeletionPolicy = default!; _explicitNullProperties?.Remove("project_deletion_policy"); }
+            else if (parseNode.GetChildNode("project_deletion_policy") is { } nullNodeProjectDeletionPolicy && nullNodeProjectDeletionPolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectDeletionPolicy = null;
             if (parseNode.GetChildNode("share_goal_with_domain") is null) { _explicitNullValueShareGoalWithDomain = default!; _explicitNullProperties?.Remove("share_goal_with_domain"); }
             else if (parseNode.GetChildNode("share_goal_with_domain") is { } nullNodeShareGoalWithDomain && nullNodeShareGoalWithDomain.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ShareGoalWithDomain = null;
             if (parseNode.GetChildNode("share_portfolios_with_org") is null) { _explicitNullValueSharePortfoliosWithOrg = default!; _explicitNullProperties?.Remove("share_portfolios_with_org"); }
@@ -62,6 +64,8 @@ namespace Soenneker.Asana.OpenApiClient.Models
             else if (parseNode.GetChildNode("standard_ai") is { } nullNodeStandardAi && nullNodeStandardAi.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StandardAi = null;
             if (parseNode.GetChildNode("task_deletion_policy") is null) { _explicitNullValueTaskDeletionPolicy = default!; _explicitNullProperties?.Remove("task_deletion_policy"); }
             else if (parseNode.GetChildNode("task_deletion_policy") is { } nullNodeTaskDeletionPolicy && nullNodeTaskDeletionPolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TaskDeletionPolicy = null;
+            if (parseNode.GetChildNode("team_deletion_policy") is null) { _explicitNullValueTeamDeletionPolicy = default!; _explicitNullProperties?.Remove("team_deletion_policy"); }
+            else if (parseNode.GetChildNode("team_deletion_policy") is { } nullNodeTeamDeletionPolicy && nullNodeTeamDeletionPolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TeamDeletionPolicy = null;
             if (parseNode.GetChildNode("upload_attachments") is null) { _explicitNullValueUploadAttachments = default!; _explicitNullProperties?.Remove("upload_attachments"); }
             else if (parseNode.GetChildNode("upload_attachments") is { } nullNodeUploadAttachments && nullNodeUploadAttachments.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UploadAttachments = null;
             if (parseNode.GetChildNode("view_public_teams") is null) { _explicitNullValueViewPublicTeams = default!; _explicitNullProperties?.Remove("view_public_teams"); }
@@ -127,6 +131,9 @@ namespace Soenneker.Asana.OpenApiClient.Models
         /// <summary>Controls whether users with this role can use proactive AI features</summary>
         public bool? ProactiveAi { get => _explicitNullValueProactiveAi; set { _explicitNullValueProactiveAi = value; AdditionalData?.Remove("proactive_ai"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("proactive_ai"); else _explicitNullProperties?.Remove("proactive_ai"); } }
         private bool? _explicitNullValueProactiveAi = default!;
+        /// <summary>Determines what projects users with this role are allowed to delete</summary>
+        public global::Soenneker.Asana.OpenApiClient.Models.RbacRoleResponsePermissionsProjectDeletionPolicy? ProjectDeletionPolicy { get => _explicitNullValueProjectDeletionPolicy; set { _explicitNullValueProjectDeletionPolicy = value; AdditionalData?.Remove("project_deletion_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_deletion_policy"); else _explicitNullProperties?.Remove("project_deletion_policy"); } }
+        private global::Soenneker.Asana.OpenApiClient.Models.RbacRoleResponsePermissionsProjectDeletionPolicy? _explicitNullValueProjectDeletionPolicy = default!;
         /// <summary>Controls whether users with this role can create company-wide goals</summary>
         public bool? ShareGoalWithDomain { get => _explicitNullValueShareGoalWithDomain; set { _explicitNullValueShareGoalWithDomain = value; AdditionalData?.Remove("share_goal_with_domain"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("share_goal_with_domain"); else _explicitNullProperties?.Remove("share_goal_with_domain"); } }
         private bool? _explicitNullValueShareGoalWithDomain = default!;
@@ -142,6 +149,9 @@ namespace Soenneker.Asana.OpenApiClient.Models
         /// <summary>Determines what tasks users with this role are allowed to delete</summary>
         public global::Soenneker.Asana.OpenApiClient.Models.RbacRoleResponsePermissionsTaskDeletionPolicy? TaskDeletionPolicy { get => _explicitNullValueTaskDeletionPolicy; set { _explicitNullValueTaskDeletionPolicy = value; AdditionalData?.Remove("task_deletion_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("task_deletion_policy"); else _explicitNullProperties?.Remove("task_deletion_policy"); } }
         private global::Soenneker.Asana.OpenApiClient.Models.RbacRoleResponsePermissionsTaskDeletionPolicy? _explicitNullValueTaskDeletionPolicy = default!;
+        /// <summary>Determines what teams users with this role are allowed to delete</summary>
+        public global::Soenneker.Asana.OpenApiClient.Models.RbacRoleResponsePermissionsTeamDeletionPolicy? TeamDeletionPolicy { get => _explicitNullValueTeamDeletionPolicy; set { _explicitNullValueTeamDeletionPolicy = value; AdditionalData?.Remove("team_deletion_policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("team_deletion_policy"); else _explicitNullProperties?.Remove("team_deletion_policy"); } }
+        private global::Soenneker.Asana.OpenApiClient.Models.RbacRoleResponsePermissionsTeamDeletionPolicy? _explicitNullValueTeamDeletionPolicy = default!;
         /// <summary>Controls whether users with this role can upload attachments</summary>
         public bool? UploadAttachments { get => _explicitNullValueUploadAttachments; set { _explicitNullValueUploadAttachments = value; AdditionalData?.Remove("upload_attachments"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("upload_attachments"); else _explicitNullProperties?.Remove("upload_attachments"); } }
         private bool? _explicitNullValueUploadAttachments = default!;
@@ -180,7 +190,7 @@ namespace Soenneker.Asana.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(27)
+            return new Dictionary<string, Action<IParseNode>>(29)
             {
                 { "allowed_guest_invites", n => { var parsed = n.GetEnumValue<global::Soenneker.Asana.OpenApiClient.Models.RbacRoleResponsePermissionsAllowedGuestInvites>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAllowedGuestInvites = default; _explicitNullProperties?.Remove("allowed_guest_invites"); AdditionalData["allowed_guest_invites"] = unknown; } else { AllowedGuestInvites = parsed; AdditionalData.Remove("allowed_guest_invites"); } } },
                 { "assign_roles", n => { AssignRoles = n.GetBoolValue(); } },
@@ -199,11 +209,13 @@ namespace Soenneker.Asana.OpenApiClient.Models
                 { "import_data", n => { ImportData = n.GetBoolValue(); } },
                 { "manage_roles", n => { ManageRoles = n.GetBoolValue(); } },
                 { "proactive_ai", n => { ProactiveAi = n.GetBoolValue(); } },
+                { "project_deletion_policy", n => { var parsed = n.GetEnumValue<global::Soenneker.Asana.OpenApiClient.Models.RbacRoleResponsePermissionsProjectDeletionPolicy>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueProjectDeletionPolicy = default; _explicitNullProperties?.Remove("project_deletion_policy"); AdditionalData["project_deletion_policy"] = unknown; } else { ProjectDeletionPolicy = parsed; AdditionalData.Remove("project_deletion_policy"); } } },
                 { "share_goal_with_domain", n => { ShareGoalWithDomain = n.GetBoolValue(); } },
                 { "share_portfolios_with_org", n => { SharePortfoliosWithOrg = n.GetBoolValue(); } },
                 { "share_teams_with_org", n => { ShareTeamsWithOrg = n.GetBoolValue(); } },
                 { "standard_ai", n => { StandardAi = n.GetBoolValue(); } },
                 { "task_deletion_policy", n => { var parsed = n.GetEnumValue<global::Soenneker.Asana.OpenApiClient.Models.RbacRoleResponsePermissionsTaskDeletionPolicy>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTaskDeletionPolicy = default; _explicitNullProperties?.Remove("task_deletion_policy"); AdditionalData["task_deletion_policy"] = unknown; } else { TaskDeletionPolicy = parsed; AdditionalData.Remove("task_deletion_policy"); } } },
+                { "team_deletion_policy", n => { var parsed = n.GetEnumValue<global::Soenneker.Asana.OpenApiClient.Models.RbacRoleResponsePermissionsTeamDeletionPolicy>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTeamDeletionPolicy = default; _explicitNullProperties?.Remove("team_deletion_policy"); AdditionalData["team_deletion_policy"] = unknown; } else { TeamDeletionPolicy = parsed; AdditionalData.Remove("team_deletion_policy"); } } },
                 { "upload_attachments", n => { UploadAttachments = n.GetBoolValue(); } },
                 { "view_public_teams", n => { ViewPublicTeams = n.GetBoolValue(); } },
                 { "view_shared_with_org_portfolios", n => { ViewSharedWithOrgPortfolios = n.GetBoolValue(); } },
@@ -235,11 +247,13 @@ namespace Soenneker.Asana.OpenApiClient.Models
             writer.WriteBoolValue("import_data", ImportData);
             writer.WriteBoolValue("manage_roles", ManageRoles);
             writer.WriteBoolValue("proactive_ai", ProactiveAi);
+            writer.WriteEnumValue<global::Soenneker.Asana.OpenApiClient.Models.RbacRoleResponsePermissionsProjectDeletionPolicy>("project_deletion_policy", ProjectDeletionPolicy);
             writer.WriteBoolValue("share_goal_with_domain", ShareGoalWithDomain);
             writer.WriteBoolValue("share_portfolios_with_org", SharePortfoliosWithOrg);
             writer.WriteBoolValue("share_teams_with_org", ShareTeamsWithOrg);
             writer.WriteBoolValue("standard_ai", StandardAi);
             writer.WriteEnumValue<global::Soenneker.Asana.OpenApiClient.Models.RbacRoleResponsePermissionsTaskDeletionPolicy>("task_deletion_policy", TaskDeletionPolicy);
+            writer.WriteEnumValue<global::Soenneker.Asana.OpenApiClient.Models.RbacRoleResponsePermissionsTeamDeletionPolicy>("team_deletion_policy", TeamDeletionPolicy);
             writer.WriteBoolValue("upload_attachments", UploadAttachments);
             writer.WriteBoolValue("view_public_teams", ViewPublicTeams);
             writer.WriteBoolValue("view_shared_with_org_portfolios", ViewSharedWithOrgPortfolios);

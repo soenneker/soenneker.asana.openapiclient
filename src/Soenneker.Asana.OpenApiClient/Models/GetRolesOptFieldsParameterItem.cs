@@ -112,6 +112,10 @@ namespace Soenneker.Asana.OpenApiClient.Models
         #pragma warning disable CS1591
         PermissionsProactiveAi,
         #pragma warning restore CS1591
+        [EnumMember(Value = "permissions.project_deletion_policy")]
+        #pragma warning disable CS1591
+        PermissionsProjectDeletionPolicy,
+        #pragma warning restore CS1591
         [EnumMember(Value = "permissions.share_goal_with_domain")]
         #pragma warning disable CS1591
         PermissionsShareGoalWithDomain,
@@ -131,6 +135,10 @@ namespace Soenneker.Asana.OpenApiClient.Models
         [EnumMember(Value = "permissions.task_deletion_policy")]
         #pragma warning disable CS1591
         PermissionsTaskDeletionPolicy,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "permissions.team_deletion_policy")]
+        #pragma warning disable CS1591
+        PermissionsTeamDeletionPolicy,
         #pragma warning restore CS1591
         [EnumMember(Value = "permissions.upload_attachments")]
         #pragma warning disable CS1591

@@ -31578,7 +31578,7 @@
           "Workspace memberships"
         ],
         "summary": "Get a workspace membership",
-        "description": "Returns the complete workspace record for a single workspace membership.",
+        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Eworkspace_memberships:read\u003C/code\u003E\n\nReturns the complete workspace record for a single workspace membership.",
         "operationId": "GetWorkspaceMembership",
         "parameters": [
           {
@@ -31631,7 +31631,10 @@
           "500": {
             "$ref": "#/components/responses/InternalServerError"
           }
-        }
+        },
+        "security": [
+          {}
+        ]
       },
       "parameters": [
         {
@@ -31652,7 +31655,7 @@
           "Workspace memberships"
         ],
         "summary": "Get workspace memberships for a user",
-        "description": "Returns the compact workspace membership records for the user.",
+        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Eworkspace_memberships:read\u003C/code\u003E\n\nReturns the compact workspace membership records for the user.",
         "operationId": "GetWorkspaceMembershipsForUser",
         "parameters": [
           {
@@ -31708,7 +31711,10 @@
           "500": {
             "$ref": "#/components/responses/InternalServerError"
           }
-        }
+        },
+        "security": [
+          {}
+        ]
       },
       "parameters": [
         {
@@ -31736,7 +31742,7 @@
           "Workspace memberships"
         ],
         "summary": "Get the workspace memberships for a workspace",
-        "description": "Returns the compact workspace membership records for the workspace.",
+        "description": "\u003Cb\u003ERequired scope: \u003C/b\u003E\u003Ccode\u003Eworkspace_memberships:read\u003C/code\u003E\n\nReturns the compact workspace membership records for the workspace.",
         "operationId": "GetWorkspaceMembershipsForWorkspace",
         "parameters": [
           {
@@ -31777,7 +31783,10 @@
           "200": {
             "$ref": "#/components/responses/WorkspaceMembershipResponseArray"
           }
-        }
+        },
+        "security": [
+          {}
+        ]
       },
       "parameters": [
         {

@@ -34,7 +34,7 @@ namespace Soenneker.Asana.OpenApiClient.Workspace_memberships.Item
         {
         }
         /// <summary>
-        /// Returns the complete workspace record for a single workspace membership.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;workspace_memberships:read&lt;/code&gt;Returns the complete workspace record for a single workspace membership.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Asana.OpenApiClient.Models.WorkspaceMembershipResponseData"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Soenneker.Asana.OpenApiClient.Workspace_memberships.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Asana.OpenApiClient.Models.WorkspaceMembershipResponseData>(requestInfo, global::Soenneker.Asana.OpenApiClient.Models.WorkspaceMembershipResponseData.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the complete workspace record for a single workspace membership.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;workspace_memberships:read&lt;/code&gt;Returns the complete workspace record for a single workspace membership.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -95,7 +95,7 @@ namespace Soenneker.Asana.OpenApiClient.Workspace_memberships.Item
             return new global::Soenneker.Asana.OpenApiClient.Workspace_memberships.Item.WithWorkspaceMembershipGItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns the complete workspace record for a single workspace membership.
+        /// &lt;b&gt;Required scope: &lt;/b&gt;&lt;code&gt;workspace_memberships:read&lt;/code&gt;Returns the complete workspace record for a single workspace membership.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithWorkspaceMembershipGItemRequestBuilderGetQueryParameters 
